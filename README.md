@@ -126,6 +126,13 @@ Speed-up of DBDAA-WQ over DBDAA:
 * **"Benefits of our improved algorithm"** gives every gain with a number and its regime, plus
   the regimes where DBDAA-WQ does *not* improve.
 
+### Phase 7: demo (`docs/06_phase7_demo.md`)
+**Deadlock avoidance lab**, a single-page web app: https://claude.ai/artifact/Vw3yakHFtHNRg2m343FEkm
+(private until shared; also `web/index.html`, which works offline).
+* It runs the **same `dl_core.c` compiled to WebAssembly**: a side-by-side safety check on the
+  paper datasets or generated workloads, editable process tables, unsafe-state diagnostics,
+  step-through playback, and interactive benchmark charts.
+
 ## Shared core
 `src/dl_core.c` holds one freestanding implementation of every algorithm, with no `malloc` or
 `printf`. It is compiled with operation counters (`*_cnt`) and without them (`*_fast`) from the

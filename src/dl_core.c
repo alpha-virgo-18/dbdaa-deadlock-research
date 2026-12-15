@@ -19,6 +19,13 @@
 #define DL_CAT(a, b) DL_CAT2(a, b)
 #define FN(name) DL_CAT(name, DL_SUFFIX)
 
+#undef TRC
+#if DL_TRACE
+#define TRC(ev, a, b) dl_trace_event((ev), (a), (b))
+#else
+#define TRC(ev, a, b) ((void)0)
+#endif
+
 #undef CNT
 #if DL_COUNT
 #define CNT(field, x) (st->field += (x))
@@ -52,18 +59,33 @@ int FN(dl_classic)(const dl_instance *in, int *ws, int restart, int fail_fast,
     for (int i = 0; i < n; i++) finish[i] = 0;
 
     int done = 0, progress = 1;
+#if DL_TRACE
+    int tcyc = 0;
+#endif
     while (progress && done < n) {
         progress = 0;
         CNT(cycles, 1);
+#if DL_TRACE
+        TRC(DL_EV_CYCLE, ++tcyc, 0);
+#endif
         for (int i = 0; i < n; i++) {
             if (finish[i]) continue;
             const int *nd = in->need + (long)i * d;
             int ok = 1;
             CNT(checks, 1);
+#if DL_TRACE
+            int fj = -1;
+            for (int j = 0; j < d; j++) {
+                CNT(decision_cmp, 1);
+                if (nd[j] > work[j]) { ok = 0; if (fj < 0) fj = j; if (fail_fast) break; }
+            }
+            TRC(ok ? DL_EV_OK : DL_EV_FAIL, i, fj);
+#else
             for (int j = 0; j < d; j++) {
                 CNT(decision_cmp, 1);
                 if (nd[j] > work[j]) { ok = 0; if (fail_fast) break; }
             }
+#endif
             if (ok) {
                 const int *al = in->alloc + (long)i * d;
                 for (int j = 0; j < d; j++) work[j] += al[j];
@@ -238,11 +260,18 @@ int FN(dl_dbdaa)(const dl_instance *in, int *ws, int sort_kind, long long cycle_
     while (qn > 0) {
         cyc++;
         CNT(cycles, 1);
+        TRC(DL_EV_CYCLE, (int)cyc, 0);
         int nn = 0, progressed = 0;
         for (int x = 0; x < qn; x++) {
             int i = q[x];
             CNT(checks, 1);
+#if DL_TRACE
+            const int Lt = FN(dbdaa_check_res)(in->need + (long)i * d, av, marked, d, st);
+            TRC(Lt < 0 ? DL_EV_OK : DL_EV_FAIL, i, Lt);
+            if (Lt < 0) {
+#else
             if (FN(dbdaa_check)(in->need + (long)i * d, av, marked, d, st)) {
+#endif
                 const int *al = in->alloc + (long)i * d;        /* line 43 */
                 for (int j = 0; j < d; j++) av[j] += al[j];
                 seq[done++] = i;
@@ -383,6 +412,7 @@ static int FN(wake_resource)(int *heaps, int *hsize, int j, int n, const int *ne
         if (need[(long)h[0] * d + j] > av[j]) break;
         out[on++] = FN(heap_pop)(h, &hsize[j], need, d, j, st);
         CNT(wakeups, 1);
+        TRC(DL_EV_WAKE, out[on - 1], j);
     }
     return on;
 }
@@ -428,8 +458,14 @@ int FN(dl_tier3)(const dl_instance *in, int *ws, int order, int check_kind, int 
     }
 
     int qn = n, done = 0;
+#if DL_TRACE
+    int tcyc = 0;
+#endif
     while (qn > 0) {
         CNT(cycles, 1);
+#if DL_TRACE
+        TRC(DL_EV_CYCLE, ++tcyc, 0);
+#endif
         int nn = 0, ndef = 0;
         for (int x = 0; x < qn; x++) {
             const int i = q[x];
@@ -438,9 +474,10 @@ int FN(dl_tier3)(const dl_instance *in, int *ws, int order, int check_kind, int 
             int L;
             if (check_kind == DL_CHECK_DBDAA) L = FN(dbdaa_check_res)(nd, av, marked, d, st);
             else L = FN(simple_check_res)(nd, av, d, st);
+            TRC(L < 0 ? DL_EV_OK : DL_EV_FAIL, i, L);
             if (L >= 0) {                               /* deferred on resource L */
-                if (wake == DL_WAKE_EAGER) FN(heap_push)(heaps + (long)L * n, &hsize[L], i, need, d, L, st);
-                else if (!failed[i]) { failed[i] = 1; nq[nn++] = i; }   /* 1st failure: DBDAA's re-check */
+                if (wake == DL_WAKE_EAGER) { FN(heap_push)(heaps + (long)L * n, &hsize[L], i, need, d, L, st); TRC(DL_EV_PARK, i, L); }
+                else if (!failed[i]) { failed[i] = 1; nq[nn++] = i; TRC(DL_EV_RETRY, i, L); } /* 1st failure: DBDAA's re-check */
                 else { def_pid[ndef] = i; def_res[ndef] = L; ndef++; }  /* 2nd+: wait on resource L */
                 continue;
             }
@@ -457,8 +494,8 @@ int FN(dl_tier3)(const dl_instance *in, int *ws, int order, int check_kind, int 
             for (int k = 0; k < ndef; k++) {
                 const int i = def_pid[k], L = def_res[k];
                 CNT(decision_cmp, 1);
-                if (need[(long)i * d + L] <= av[L]) { nq[nn++] = i; CNT(wakeups, 1); }
-                else FN(heap_push)(heaps + (long)L * n, &hsize[L], i, need, d, L, st);
+                if (need[(long)i * d + L] <= av[L]) { nq[nn++] = i; CNT(wakeups, 1); TRC(DL_EV_WAKE, i, L); }
+                else { FN(heap_push)(heaps + (long)L * n, &hsize[L], i, need, d, L, st); TRC(DL_EV_PARK, i, L); }
             }
             /* processes parked in earlier cycles whose threshold is now met */
             for (int j = 0; j < d; j++)
@@ -477,3 +514,4 @@ int FN(dl_tier3)(const dl_instance *in, int *ws, int order, int check_kind, int 
 
 #undef FN
 #undef CNT
+#undef TRC

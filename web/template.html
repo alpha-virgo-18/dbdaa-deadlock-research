@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadlock avoidance lab</title>
+<meta name="claude:search" content="An interactive deadlock-avoidance lab that runs three safety algorithms side by side: the classic Banker's algorithm, DBDAA from a 2024 PLOS ONE paper, and an improved DBDAA with resource-indexed wait queues. You load a scenario or edit processes and resources, run the safety check, compare verdicts, safe sequences, comparison counts and timing, and step through each algorithm's decisions. It also shows benchmark charts, the flaws found in the published algorithm and how the improvement fixes them. Operating systems research demo, resource manager simulator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffe3dc,#1c1512);--panel:light-dark(#fff6f3,#271e1a);--ink:light-dark(#1a1817,#f3ece9);--ink2:light-dark(#5b5350,#bcaea8);
+--line:light-dark(#efc9bf,#3d302b);--teal:light-dark(#0d7680,#4fb3bc);--claret:light-dark(#990f3d,#e2557f);
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--grid:light-dark(#f1d3cb,#33282400)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(22px,2.6vw,30px)}h3{font-size:18px}
+p{max-width:70ch;margin:0 0 .8em}
+a{color:var(--teal)}
+.band{padding:clamp(20px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px;padding-block:14px}
+header b{font-size:19px;font-weight:800}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav a{color:var(--ink2);text-decoration:none;font-weight:600;padding:10px 0;border-bottom:3px solid transparent}
+nav a.on{color:var(--ink);border-color:var(--claret)}
+.view{display:none}.view.on{display:block}
+.lede{font-size:18px;color:var(--ink2)}
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin:14px 0 18px}
+label{display:grid;gap:4px;font-size:14px;color:var(--ink2);font-weight:600}
+select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
+input[type=number]{width:7.5em}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.pri{background:var(--claret);border-color:var(--claret);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.alg{border-top:6px solid var(--c)}
+.alg h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.badge{font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--teal);color:#fff;white-space:nowrap}
+.badge.bad{background:var(--claret)}
+.seq{font-size:14px;color:var(--ink2);overflow-wrap:anywhere;margin:.3em 0 .6em}
+dl{display:grid;grid-template-columns:auto auto;gap:2px 14px;margin:0;font-size:15px}
+dt{color:var(--ink2)}dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--c);min-width:2px}
+.bar span{display:flex;gap:8px;align-items:center;white-space:nowrap}
+.note{font-size:13px;color:var(--ink2)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:800}
+td input{width:3.2em;min-height:34px;padding:4px;font-size:15px;text-align:right}
+.bad-cell{outline:2px solid var(--claret)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font-size:13px;font-weight:700;padding:4px 8px;border-radius:6px;border:2px solid var(--line);background:var(--panel)}
+.chip.done{background:var(--c);border-color:var(--c);color:#fff}
+.chip.def{border-color:var(--claret);color:var(--claret)}
+.chip.park{border-style:dashed;border-color:var(--claret);color:var(--claret)}
+.chip.cur{outline:3px solid var(--ink)}
+.avail{display:grid;gap:4px;margin:8px 0}
+.log{max-height:240px;overflow:auto;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--panel)}
+.log div{padding:2px 0}.log .now{font-weight:800;color:var(--claret)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tabs button{min-height:40px;padding:0 12px}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chart{width:100%;height:300px;display:block}
+.chart text{font:12px "Libre Franklin",sans-serif;fill:var(--ink2)}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;display:none;z-index:9;max-width:260px}
+.big{font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1}
+.kfig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;margin:18px 0}
+.kfig div{border-top:3px solid var(--claret);padding-top:8px}
+.kfig span{display:block;font-size:14px;color:var(--ink2)}
+.flaw td{white-space:normal;text-align:left;vertical-align:top;min-width:12em}
+footer{border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<b>Deadlock avoidance lab</b>
+<nav><a href="#lab" data-v="lab">Simulator</a><a href="#results" data-v="results">Benchmark results</a><a href="#findings" data-v="findings">Flaws and fixes</a><a href="#method" data-v="method">Method</a></nav>
+</div></header>
+
+<main>
+<section id="v-lab" class="view band"><div class="wrap">
+<h1>Three safety checks, one resource state</h1>
+<p class="lede">Classic Banker's, DBDAA (Zohora et al., PLOS ONE 2024) and our DBDAA-WQ run here as the same C code that produced the research numbers, compiled to WebAssembly. Load a scenario or edit the processes, then compare the verdicts, safe sequences, work done and time.</p>
+<div class="ctl">
+<label>Scenario<select id="sc">
+<option value="p0">Paper, best case (Table 2)</option>
+<option value="p1">Paper, average case (Table 3)</option>
+<option value="p2" selected>Paper, worst case (Table 4)</option>
+<option value="g0">Generated: loose contention</option>
+<option value="g50">Generated: moderate contention</option>
+<option value="g100">Generated: tight contention (chain)</option>
+<option value="adv">Generated: adversarial for DBDAA</option>
+<option value="uns">Generated: unsafe state</option>
+</select></label>
+<label>Processes n (generated)<input id="nn" type="number" min="2" max="6400" value="40"></label>
+<label>Resource types d (generated)<input id="dd" type="number" min="2" max="16" value="5"></label>
+<label>Seed<input id="sd" type="number" min="1" value="7"></label>
+<button id="load">Load scenario</button>
+<button id="go" class="pri">Run safety check</button>
+</div>
+<p id="status" class="note"></p>
+<div id="cards" class="grid g3"></div>
+<div class="grid g2" style="margin-top:18px">
+<div class="card"><h3>Work and time, side by side</h3><div id="bars" class="bars"></div>
+<p class="note">Browser timing is indicative (median of 5 batches with <code>performance.now()</code>). The research numbers come from the native benchmark on the Results page.</p></div>
+<div class="card"><h3 id="diagh">Diagnostics</h3><div id="diag"></div></div>
+</div>
+<div class="card" style="margin-top:18px" id="stepcard">
+<h3>Step through the decisions</h3>
+<div class="tabs" id="stabs"></div>
+<div class="ctl" style="margin:6px 0"><button id="s0">Reset</button><button id="sp">Back</button><button id="sn" class="pri">Step</button><button id="spl">Play</button><span id="sinfo" class="note"></span></div>
+<div id="snow" style="font-weight:700;min-height:1.6em"></div>
+<div class="grid g2"><div><div class="note">Available resources</div><div id="savail" class="avail"></div><div class="note">Processes</div><div id="schips" class="chips"></div></div>
+<div><div class="note">Event log</div><div id="slog" class="log"></div></div></div>
+</div>
+<div class="card" style="margin-top:18px">
+<h3>Resource state</h3>
+<p class="note" id="tnote"></p>
+<div class="scroll"><table id="tbl"></table></div>
+<div class="ctl" id="edctl"><button id="addp">Add process</button><button id="delp">Remove last process</button></div>
+</div>
+</div></section>
+
+<section id="v-results" class="view band"><div class="wrap">
+<h1 id="rh">DBDAA-WQ removes DBDAA's slowdowns</h1>
+<p class="lede" id="rlede"></p>
+<div class="kfig" id="kfig"></div>
+<div class="tabs" id="rtabs"></div>
+<div class="grid g2">
+<div class="card"><h3>Time per safety check</h3><svg class="chart" id="ct"></svg><p class="note">µs, median, log–log axes. Native build, d = 5, mean of 5 instances per point.</p></div>
+<div class="card"><h3>Decision comparisons (the paper's metric)</h3><svg class="chart" id="cc"></svg><p class="note">Need-versus-available tests per safety check, log–log axes.</p></div>
+</div>
+<div class="card" style="margin-top:18px"><h3>All the numbers for this regime</h3><div class="scroll"><table id="rtbl"></table></div></div>
+<div class="grid g2" style="margin-top:18px">
+<div class="card"><h3>More resource types: time per check (n = 400)</h3><svg class="chart" id="cdx"></svg><p class="note">Full-path workload: every DBDAA check walks all of its paired rounds. DBDAA-WQ keeps DBDAA's per-process check, so it inherits its O(d²) cost.</p></div>
+<div class="card"><h3>The paper's own datasets (n = 10, d = 5)</h3><div class="scroll"><table id="ptbl"></table></div><p class="note">DBDAA-WQ gives DBDAA's exact safe sequences and comparison counts.</p></div>
+</div>
+<div class="card" style="margin-top:18px"><h3>Repeatability: three independent runs at n = 3,200</h3><div class="scroll"><table id="reptbl"></table></div></div>
+</div></section>
+
+<section id="v-findings" class="view band"><div class="wrap">
+<h1>What was wrong, and what we fixed</h1>
+<p class="lede">Each flaw is backed by a page of the paper or by a number we measured. Each fix is measured with the same benchmark.</p>
+<h2>Classic Banker's → DBDAA (flaws the paper fixed)</h2>
+<div class="scroll"><table class="flaw" id="f1"></table></div>
+<h2 style="margin-top:28px">DBDAA → DBDAA-WQ (flaws we found and fixed)</h2>
+<div class="scroll"><table class="flaw" id="f2"></table></div>
+<h2 style="margin-top:28px">What DBDAA-WQ does not fix</h2>
+<ul id="lim"></ul>
+</div></section>
+
+<section id="v-method" class="view band"><div class="wrap">
+<h1>How the numbers were produced</h1>
+<div class="grid g2">
+<div class="card"><h3>One implementation, three builds</h3><p>Every algorithm exists once, in <code>src/dl_core.c</code>, written as freestanding C (no allocation, no I/O). It is compiled with operation counters for counts, without them for timing, with an event trace for this page's step-through, and to WebAssembly for this page.</p></div>
+<div class="card"><h3>Timing</h3><p>Windows QueryPerformanceCounter, thread pinned to one core at high priority. Repetitions are calibrated so each batch lasts at least 2 ms; 11 batches with the algorithm order rotated each batch; the median is reported, with quartiles in the CSV files.</p></div>
+<div class="card"><h3>Correctness</h3><p>Classic Banker's is the ground truth. 50,000 random safe and unsafe states (15,231 unsafe): DBDAA-WQ's verdict, safe sequence validity and blocked set agree in every case. Proven bound: at most n(d+2) per-process checks.</p></div>
+<div class="card"><h3>Reproduce</h3><p><code>pip install ziglang matplotlib</code><br><code>python -m ziglang cc -O2 -std=c11 -o build/phase5_benchmark.exe src/phase5_benchmark.c</code><br><code>build/phase5_benchmark.exe all</code></p><p>Repository: <a href="https://github.com/alpha-virgo-18/dbdaa-deadlock-research">github.com/alpha-virgo-18/dbdaa-deadlock-research</a> (private)</p></div>
+</div>
+<p style="margin-top:18px">Paper: Zohora M.F., Farhin F., Kaiser M.S. DBDAA: A real-time approach to Dynamic Banker's Deadlock Avoidance Algorithm with optimized time complexity. PLOS ONE 19(9): e0310807 (2024). <a href="https://doi.org/10.1371/journal.pone.0310807">doi.org/10.1371/journal.pone.0310807</a></p>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">OS course research project on deadlock avoidance. Simulator scenarios are the paper's datasets or generated workloads, not measurements from a real system.</div></footer>
+<div class="tip" id="tip"></div>
+
+<script>
+{
+const WASM_B64 = "/*WASM_B64*/";
+const R = /*RESULTS_JSON*/;
+const NAMES = ["Classic Banker's", "DBDAA", "DBDAA-WQ (ours)"];
+const SHORT = ["Classic", "DBDAA", "DBDAA-WQ"];
+const KEYS = ["classic_ff", "dbdaa", "dbdaa_wq"];
+const CV = ["--s1", "--s2", "--s3"];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const fmt = v => Number.isInteger(v) || v >= 100 ? Math.round(v).toLocaleString("en-US") : v >= 10 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : v.toFixed(3);
+const css = v => getComputedStyle(document.body).getPropertyValue(v).trim();
+
+/* the paper's datasets (Tables 2-4): Maximum, Allocation; total R = 20,25,30,35,30 */
+const PAPER = [
+ {max: [[8,4,11,11,5],[5,6,4,12,7],[7,15,12,10,5],[7,8,5,3,5],[14,8,7,7,4],[6,18,10,14,4],[5,5,4,5,5],[12,12,15,9,20],[2,5,4,10,5],[2,3,3,3,3]],
+  al: [[4,2,3,4,2],[0,3,2,5,3],[2,1,2,1,3],[1,5,3,2,2],[3,1,1,3,1],[1,2,0,2,0],[3,2,1,3,4],[2,0,2,4,2],[0,2,3,5,3],[0,2,3,2,2]]},
+ {max: [[9,10,8,12,10],[10,13,12,14,14],[12,9,10,9,8],[3,3,4,4,5],[5,7,5,7,9],[6,4,5,6,2],[16,14,13,17,14],[13,12,16,20,20],[12,14,14,13,16],[15,22,14,15,20]],
+  al: [[2,4,2,2,2],[1,3,3,3,4],[3,1,2,2,2],[1,1,1,1,0],[1,2,3,4,3],[2,1,1,1,1],[1,2,4,5,4],[3,0,3,3,5],[2,2,4,4,3],[0,4,4,2,0]]},
+ {max: [[15,16,17,19,18],[8,6,8,11,10],[5,5,5,8,5],[9,8,14,18,15],[16,19,22,30,24],[15,18,23,25,26],[6,7,10,12,11],[19,20,27,28,26],[10,12,13,16,17],[17,17,19,26,22]],
+  al: [[5,4,2,2,4],[2,2,3,4,2],[4,3,2,4,3],[1,1,1,3,2],[0,2,2,4,0],[0,2,3,2,4],[1,1,1,3,3],[2,3,4,3,2],[1,4,3,0,3],[2,1,2,2,2]]}];
+const PTOT = [20,25,30,35,30];
+
+let W = null, I32 = null;
+let S = {n: 0, d: 0, max: [], al: [], tot: []};   /* editable state: Maximum, Allocation, Total */
+let RUN = null;                                    /* last results */
+
+/* ---------------- routing ---------------- */
+function route() {
+  const v = (location.hash || "#lab").slice(1);
+  const ok = ["lab", "results", "findings", "method"].includes(v) ? v : "lab";
+  document.querySelectorAll(".view").forEach(e => e.classList.toggle("on", e.id === "v-" + ok));
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.dataset.v === ok));
+  if (ok === "results") drawResults();
+}
+addEventListener("hashchange", route);
+
+/* ---------------- state <-> wasm ---------------- */
+function needOf(i, j) { return S.max[i][j] - S.al[i][j]; }
+function availOf(j) { let s = 0; for (let i = 0; i < S.n; i++) s += S.al[i][j]; return S.tot[j] - s; }
+function stateErrors() {
+  const e = [];
+  for (let i = 0; i < S.n; i++) for (let j = 0; j < S.d; j++) if (needOf(i, j) < 0) e.push(`P${i + 1}: Allocation of R${j + 1} exceeds its Maximum`);
+  for (let j = 0; j < S.d; j++) if (availOf(j) < 0) e.push(`R${j + 1}: more allocated than exists`);
+  return e;
+}
+function pushState() {
+  const n = S.n, d = S.d, ne = W.p_need() / 4, al = W.p_alloc() / 4, av = W.p_avail() / 4;
+  for (let i = 0; i < n; i++) for (let j = 0; j < d; j++) { I32[ne + i * d + j] = needOf(i, j); I32[al + i * d + j] = S.al[i][j]; }
+  for (let j = 0; j < d; j++) I32[av + j] = availOf(j);
+}
+function pullGenerated(n, d) {
+  const ne = W.p_need() / 4, al = W.p_alloc() / 4, av = W.p_avail() / 4;
+  S = {n, d, max: [], al: [], tot: []};
+  for (let i = 0; i < n; i++) { S.max.push([]); S.al.push([]); for (let j = 0; j < d; j++) { const a = I32[al + i * d + j]; S.al[i].push(a); S.max[i].push(a + I32[ne + i * d + j]); } }
+  for (let j = 0; j < d; j++) { let s = I32[av + j]; for (let i = 0; i < n; i++) s += S.al[i][j]; S.tot.push(s); }
+}
+
+function loadScenario() {
+  const v = $("sc").value;
+  let n = Math.max(2, Math.min(W.max_n(), +$("nn").value || 40)), d = Math.max(2, Math.min(W.max_d(), +$("dd").value || 5));
+  const seed = Math.max(1, +$("sd").value || 1);
+  if (v[0] === "p") {
+    const p = PAPER[+v[1]];
+    S = {n: 10, d: 5, max: p.max.map(r => r.slice()), al: p.al.map(r => r.slice()), tot: PTOT.slice()};
+  } else {
+    if (v === "adv") W.gen_adversarial(n, d, seed);
+    else if (v === "uns") W.gen_unsafe(n, d, 0.5, Math.max(2, Math.round(n / 20)), seed);
+    else W.gen_dependency(n, d, +v.slice(1) / 100, seed);
+    pullGenerated(n, d);
+  }
+  renderTable();
+  runAll();
+}
+
+/* ---------------- run ---------------- */
+function runAll() {
+  const errs = stateErrors();
+  if (errs.length) { $("status").textContent = "Fix the state first: " + errs.slice(0, 3).join("; "); return; }
+  pushState();
+  const n = S.n, d = S.d, res = [];
+  for (let a = 0; a < 3; a++) {
+    const safe = W.run(a, n, d, 0);
+    const len = W.seq_len(), pl = W.pus_len(), sq = W.p_seq() / 4, ax = W.p_aux() / 4;
+    const seq = Array.from(I32.subarray(sq, sq + len));
+    const pus = Array.from(I32.subarray(ax, ax + pl)), pres = a === 2 ? Array.from(I32.subarray(ax + n, ax + n + pl)) : [];
+    const st = [0, 1, 2, 3, 4, 5, 6, 7].map(k => W.stat(k));
+    const valid = W.validate(n, d);
+    res.push({safe, seq, pus, pres, st, valid, t: timeAlg(a, n, d)});
+  }
+  for (let a = 1; a < 3; a++) if (res[a].safe !== res[0].safe) $("status").textContent = "Verdicts disagree. This should never happen.";
+  RUN = res;
+  $("status").textContent = `${n} processes × ${d} resource types. All three verdicts agree: ${res[0].safe ? "SAFE" : "UNSAFE"}.` + (res.every(r => r.valid) ? " Every sequence re-validated." : " A sequence failed validation.");
+  renderCards(); renderBars(); renderDiag(); buildTrace();
+}
+function timeAlg(a, n, d) {
+  let reps = 1;
+  for (;;) { const t0 = performance.now(); W.bench(a, n, d, reps); const t = performance.now() - t0; if (t > 15 || reps >= 1 << 20) break; reps *= 2; }
+  const s = [];
+  for (let k = 0; k < 5; k++) { const t0 = performance.now(); W.bench(a, n, d, reps); s.push((performance.now() - t0) * 1000 / reps); }
+  s.sort((x, y) => x - y);
+  return s[2];
+}
+
+function seqText(seq, max = 24) {
+  const s = seq.slice(0, max).map(i => "P" + (i + 1)).join(" ");
+  return seq.length > max ? s + ` … (+${seq.length - max} more)` : s;
+}
+function renderCards() {
+  $("cards").innerHTML = RUN.map((r, a) => `<div class="card alg" style="--c:var(${CV[a]})">
+<h3>${NAMES[a]} <span class="badge ${r.safe ? "" : "bad"}">${r.safe ? "SAFE" : "UNSAFE"}</span></h3>
+<div class="seq">${r.safe ? "Safe sequence: " : "Placed before stopping: "}${esc(seqText(r.seq))}</div>
+<dl><dt>Decision comparisons</dt><dd>${fmt(r.st[0])}</dd>
+<dt>All comparisons</dt><dd>${fmt(r.st[0] + r.st[1] + r.st[2] + r.st[3] + r.st[7])}</dd>
+<dt>Per-process checks</dt><dd>${fmt(r.st[4])}</dd>
+<dt>${a === 0 ? "Passes" : "Cycles"}</dt><dd>${fmt(r.st[5])}</dd>
+<dt>Time per safety check</dt><dd>${fmt(r.t)} µs</dd></dl></div>`).join("");
+}
+function renderBars() {
+  const m = [["Decision comparisons", r => r.st[0]], ["All comparisons", r => r.st[0] + r.st[1] + r.st[2] + r.st[3] + r.st[7]], ["Checks", r => r.st[4]], ["Time (µs)", r => r.t]];
+  $("bars").innerHTML = m.map(([lab, f]) => {
+    const vs = RUN.map(f), mx = Math.max(...vs) || 1;
+    return `<div><div class="note" style="font-weight:700">${lab}</div>` + vs.map((v, a) => `<div class="bar" style="--c:var(${CV[a]})"><span>${SHORT[a]}</span><span><i style="width:${Math.max(0.5, 100 * v / mx)}%"></i>${fmt(v)}</span></div>`).join("") + `</div>`;
+  }).join("");
+}
+function renderDiag() {
+  const r = RUN, n = S.n;
+  if (r[0].safe) {
+    $("diagh").textContent = "Diagnostics";
+    $("diag").innerHTML = `<p>The state is safe. DBDAA-WQ made ${fmt(r[2].st[4])} checks against DBDAA's ${fmt(r[1].st[4])}${r[2].st[6] ? `, and woke ${fmt(r[2].st[6])} waiting processes only when their blocking resource sufficed` : ""}.</p><p class="note">Proven bound for DBDAA-WQ: at most n(d+2) = ${fmt(n * (S.d + 2))} checks here; DBDAA's worst case is n(n+1)/2 = ${fmt(n * (n + 1) / 2)}. The n(d+2) bound is the smaller one once n > 2d + 3 = ${2 * S.d + 3}.</p>`;
+    return;
+  }
+  const av = []; for (let j = 0; j < S.d; j++) av.push(availOf(j));
+  for (const i of r[2].seq) for (let j = 0; j < S.d; j++) av[j] += S.al[i][j];
+  const rows = r[2].pus.slice(0, 12).map((p, k) => { const L = r[2].pres[k]; return `<tr><td>P${p + 1}</td><td>R${L + 1}</td><td>${needOf(p, L)}</td><td>${av[L]}</td><td>${needOf(p, L) - av[L]}</td></tr>`; }).join("");
+  $("diagh").textContent = "Why the state is unsafe";
+  $("diag").innerHTML = `<p><b>Classic Banker's</b> only says "unsafe". <b>DBDAA</b> (with our no-progress exit; as published it would retry forever) lists ${r[1].pus.length} processes left in its Primary_Unsafe_Sequence. <b>DBDAA-WQ</b> names the resource each blocked process waits for, and by how much it falls short:</p>
+<div class="scroll"><table><tr><th>Process</th><th>Waits for</th><th>Needs</th><th>Can ever be free</th><th>Short by</th></tr>${rows}</table></div>${r[2].pus.length > 12 ? `<p class="note">${r[2].pus.length - 12} more blocked processes not shown.</p>` : ""}`;
+}
+
+/* ---------------- step-through ---------------- */
+let TR = [], TA = 2, TF = 0, TIMER = null;
+function buildTrace() {
+  const ok = S.n <= 80;
+  $("stepcard").style.display = ok ? "" : "none";
+  if (!ok) return;
+  TR = [0, 1, 2].map(a => {
+    W.run(a, S.n, S.d, 2);
+    const m = W.ev_count(), p = W.p_ev() / 4, ev = [];
+    for (let k = 0; k < m; k++) ev.push([I32[p + 3 * k], I32[p + 3 * k + 1], I32[p + 3 * k + 2]]);
+    return frames(ev);
+  });
+  $("stabs").innerHTML = SHORT.map((s, a) => `<button data-a="${a}" class="${a === TA ? "on" : ""}">${s}</button>`).join("");
+  TF = 0; drawStep();
+}
+function frames(ev) {
+  const av = []; for (let j = 0; j < S.d; j++) av.push(availOf(j));
+  const st = new Array(S.n).fill(""), fr = [{text: "Start: nothing checked yet.", av: av.slice(), st: st.slice(), cur: -1}];
+  for (const [e, a, b] of ev) {
+    let t = "";
+    if (e === 1) t = `Cycle ${a} begins.`;
+    else if (e === 2) { st[a] = "done"; for (let j = 0; j < S.d; j++) av[j] += S.al[a][j]; t = `P${a + 1} passes: Need ≤ Available. It finishes and releases its allocation.`; }
+    else if (e === 3) { st[a] = "def"; t = `P${a + 1} fails: needs ${needOf(a, b)} of R${b + 1}, only ${av[b]} available.`; }
+    else if (e === 4) t = `P${a + 1} failed for the first time: re-checked next cycle, exactly as DBDAA does.`;
+    else if (e === 5) { st[a] = "park:" + b; t = `P${a + 1} failed again: parked in the R${b + 1} queue until ${needOf(a, b)} units of R${b + 1} are free.`; }
+    else if (e === 6) { st[a] = "def"; t = `P${a + 1} woken: R${b + 1} now has ${av[b]} ≥ ${needOf(a, b)}. Re-queued for the next cycle.`; }
+    fr.push({text: t, av: av.slice(), st: st.slice(), cur: e === 1 ? -1 : a});
+  }
+  return fr;
+}
+function drawStep() {
+  const F = TR[TA], f = F[TF];
+  $("sinfo").textContent = `step ${TF} of ${F.length - 1}`;
+  $("snow").textContent = f.text;
+  const mx = Math.max(1, ...F[F.length - 1].av);
+  $("savail").innerHTML = f.av.map((v, j) => `<div class="bar" style="--c:var(--teal)"><span>R${j + 1}</span><span><i style="width:${Math.max(0.5, 100 * v / mx)}%"></i>${v}</span></div>`).join("");
+  $("schips").innerHTML = f.st.map((s, i) => `<span class="chip ${s === "done" ? "done" : s === "def" ? "def" : s ? "park" : ""} ${i === f.cur ? "cur" : ""}" style="--c:var(${CV[TA]})" title="${s.startsWith("park") ? "waiting for R" + (+s.split(":")[1] + 1) : s || "not yet checked"}">P${i + 1}${s.startsWith("park") ? " ·R" + (+s.split(":")[1] + 1) : ""}</span>`).join("");
+  const lo = Math.max(1, TF - 40);
+  $("slog").innerHTML = F.slice(lo, TF + 1).map((g, k) => `<div class="${lo + k === TF ? "now" : ""}">${lo + k}. ${esc(g.text)}</div>`).join("");
+  $("slog").scrollTop = 1e9;
+}
+function stop() { if (TIMER) { clearInterval(TIMER); TIMER = null; $("spl").textContent = "Play"; } }
+
+/* ---------------- editable table ---------------- */
+function renderTable() {
+  const n = S.n, d = S.d, edit = n <= 30, show = Math.min(n, edit ? n : 12);
+  $("tnote").textContent = edit ? "Edit Allocation and Maximum, then run the check again. Need = Maximum − Allocation; Available = Total − all allocations." : `Showing the first ${show} of ${n} processes (editing is available up to 30 processes).`;
+  $("edctl").style.display = edit ? "" : "none";
+  const R = j => "R" + (j + 1);
+  let h = `<tr><th>Process</th>${[...Array(d)].map((_, j) => `<th>Alloc ${R(j)}</th>`).join("")}${[...Array(d)].map((_, j) => `<th>Max ${R(j)}</th>`).join("")}${[...Array(d)].map((_, j) => `<th>Need ${R(j)}</th>`).join("")}</tr>`;
+  for (let i = 0; i < show; i++) {
+    h += `<tr><td>P${i + 1}</td>` + [...Array(d)].map((_, j) => edit ? `<td><input type="number" min="0" data-k="al" data-i="${i}" data-j="${j}" value="${S.al[i][j]}" aria-label="P${i + 1} allocation ${R(j)}"></td>` : `<td>${S.al[i][j]}</td>`).join("")
+      + [...Array(d)].map((_, j) => edit ? `<td><input type="number" min="0" data-k="max" data-i="${i}" data-j="${j}" value="${S.max[i][j]}" aria-label="P${i + 1} maximum ${R(j)}"></td>` : `<td>${S.max[i][j]}</td>`).join("")
+      + [...Array(d)].map((_, j) => `<td class="${needOf(i, j) < 0 ? "bad-cell" : ""}">${needOf(i, j)}</td>`).join("") + `</tr>`;
+  }
+  h += `<tr><th>Total</th>` + [...Array(d)].map((_, j) => edit ? `<td><input type="number" min="0" data-k="tot" data-j="${j}" value="${S.tot[j]}" aria-label="Total ${R(j)}"></td>` : `<td>${S.tot[j]}</td>`).join("") + `<td colspan="${2 * d}"></td></tr>`;
+  h += `<tr><th>Available</th>` + [...Array(d)].map((_, j) => `<td class="${availOf(j) < 0 ? "bad-cell" : ""}">${availOf(j)}</td>`).join("") + `<td colspan="${2 * d}"></td></tr>`;
+  $("tbl").innerHTML = h;
+}
+$("tbl").addEventListener("change", e => {
+  const t = e.target; if (!t.dataset.k) return;
+  const v = Math.max(0, Math.round(+t.value || 0));
+  if (t.dataset.k === "tot") S.tot[+t.dataset.j] = v; else S[t.dataset.k][+t.dataset.i][+t.dataset.j] = v;
+  renderTable(); runAll();
+});
+$("addp").onclick = () => { if (S.n >= 30) return; S.n++; S.al.push(new Array(S.d).fill(0)); S.max.push(new Array(S.d).fill(1)); renderTable(); runAll(); };
+$("delp").onclick = () => { if (S.n <= 2) return; S.n--; S.al.pop(); S.max.pop(); renderTable(); runAll(); };
+$("load").onclick = loadScenario;
+$("go").onclick = runAll;
+$("sc").onchange = () => { const v = $("sc").value; if (v[0] !== "p" && +$("nn").value <= 10) $("nn").value = 40; loadScenario(); };
+$("stabs").onclick = e => { const a = e.target.dataset.a; if (a === undefined) return; stop(); TA = +a; TF = 0; buildTrace(); };
+$("s0").onclick = () => { stop(); TF = 0; drawStep(); };
+$("sp").onclick = () => { stop(); TF = Math.max(0, TF - 1); drawStep(); };
+$("sn").onclick = () => { stop(); TF = Math.min(TR[TA].length - 1, TF + 1); drawStep(); };
+$("spl").onclick = () => {
+  if (TIMER) return stop();
+  $("spl").textContent = "Pause";
+  TIMER = setInterval(() => { if (TF >= TR[TA].length - 1) return stop(); TF++; drawStep(); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 900 : 450);
+};
+
+/* ---------------- charts ---------------- */
+const tip = $("tip");
+function logChart(svg, xs, series, opt) {
+  const w = svg.clientWidth || 500, h = svg.clientHeight || 300, m = {l: 54, r: 74, t: 12, b: 34};
+  const allY = series.flatMap(s => s.ys).filter(v => v > 0);
+  const lx0 = Math.log10(Math.min(...xs)), lx1 = Math.log10(Math.max(...xs));
+  let ly0 = Math.floor(Math.log10(Math.min(...allY))), ly1 = Math.ceil(Math.log10(Math.max(...allY)));
+  if (ly1 === ly0) ly1++;
+  const X = v => m.l + (Math.log10(v) - lx0) / ((lx1 - lx0) || 1) * (w - m.l - m.r);
+  const Y = v => h - m.b - (Math.log10(v) - ly0) / (ly1 - ly0) * (h - m.t - m.b);
+  let g = "";
+  for (let e = ly0; e <= ly1; e++) g += `<line x1="${m.l}" x2="${w - m.r}" y1="${Y(10 ** e)}" y2="${Y(10 ** e)}" stroke="var(--line)"/><text x="${m.l - 6}" y="${Y(10 ** e) + 4}" text-anchor="end">${(10 ** e).toLocaleString("en-US")}</text>`;
+  for (const x of xs) g += `<text x="${X(x)}" y="${h - m.b + 18}" text-anchor="middle">${x.toLocaleString("en-US")}</text>`;
+  g += `<text x="${(m.l + w - m.r) / 2}" y="${h - 2}" text-anchor="middle">${opt.xl}</text>`;
+  const ends = [];
+  series.forEach(s => {
+    const pts = xs.map((x, k) => [X(x), Y(s.ys[k])]);
+    g += `<polyline fill="none" stroke="var(${s.c})" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p => p.join(",")).join(" ")}"/>`;
+    g += pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(${s.c})" stroke="var(--panel)" stroke-width="2"/>`).join("");
+    ends.push({y: pts[pts.length - 1][1], x: pts[pts.length - 1][0], t: s.n});
+  });
+  ends.sort((a, b) => a.y - b.y);
+  for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 14) ends[k].y = ends[k - 1].y + 14;
+  g += ends.map(e => `<text x="${e.x + 8}" y="${e.y + 4}" style="fill:var(--ink);font-weight:600">${e.t}</text>`).join("");
+  g += `<line id="${svg.id}x" y1="${m.t}" y2="${h - m.b}" stroke="var(--ink2)" stroke-width="1" style="display:none"/>`;
+  svg.innerHTML = g;
+  svg.onmousemove = ev => {
+    const r = svg.getBoundingClientRect(), mx = ev.clientX - r.left;
+    let k = 0, best = 1e9; xs.forEach((x, i) => { const dd = Math.abs(X(x) - mx); if (dd < best) { best = dd; k = i; } });
+    const ln = svg.querySelector(`#${svg.id}x`); ln.style.display = ""; ln.setAttribute("x1", X(xs[k])); ln.setAttribute("x2", X(xs[k]));
+    tip.style.display = "block"; tip.style.left = Math.min(innerWidth - 270, ev.clientX + 14) + "px"; tip.style.top = ev.clientY + 14 + "px";
+    tip.innerHTML = `<b>${opt.xn} = ${xs[k].toLocaleString("en-US")}</b><br>` + series.map(s => `${esc(s.n)}: ${fmt(s.ys[k])}${opt.u}`).join("<br>");
+  };
+  svg.onmouseleave = () => { tip.style.display = "none"; const ln = svg.querySelector(`#${svg.id}x`); if (ln) ln.style.display = "none"; };
+}
+
+let REG = "c=1.00";
+function drawResults() {
+  const regs = Object.keys(R.sweep);
+  const lab = k => k === "adversarial" ? "Adversarial chain" : ({"c=0.00": "Loose (c = 0)", "c=0.25": "c = 0.25", "c=0.50": "Moderate (c = 0.5)", "c=0.75": "High (c = 0.75)", "c=1.00": "Tight chain (c = 1)"}[k] || k);
+  $("rtabs").innerHTML = regs.map(k => `<button data-r="${k}" class="${k === REG ? "on" : ""}">${lab(k)}</button>`).join("");
+  const D = R.sweep[REG], xs = D.n;
+  logChart($("ct"), xs, KEYS.map((k, a) => ({n: SHORT[a], c: CV[a], ys: D[k].t})), {xl: "processes n", xn: "n", u: " µs"});
+  logChart($("cc"), xs, KEYS.map((k, a) => ({n: SHORT[a], c: CV[a], ys: D[k].c.map(v => Math.max(v, 1))})), {xl: "processes n", xn: "n", u: ""});
+  $("rtbl").innerHTML = `<tr><th>n</th><th>Classic µs</th><th>DBDAA µs</th><th>DBDAA-WQ µs</th><th>WQ vs DBDAA</th><th>WQ vs Classic</th><th>Classic cmp</th><th>DBDAA cmp</th><th>DBDAA-WQ cmp</th></tr>` +
+    xs.map((n, k) => `<tr><td>${n.toLocaleString("en-US")}</td>${KEYS.map(K => `<td>${fmt(D[K].t[k])}</td>`).join("")}<td>${(D.dbdaa.t[k] / D.dbdaa_wq.t[k]).toFixed(2)}×</td><td>${(D.classic_ff.t[k] / D.dbdaa_wq.t[k]).toFixed(2)}×</td>${KEYS.map(K => `<td>${fmt(D[K].c[k])}</td>`).join("")}</tr>`).join("");
+  const dx = R.dsweep;
+  logChart($("cdx"), dx.d, KEYS.map((k, a) => ({n: SHORT[a], c: CV[a], ys: dx[k]})), {xl: "resource types d", xn: "d", u: " µs"});
+  $("ptbl").innerHTML = `<tr><th>Dataset</th><th>Algorithm</th><th>Verdict</th><th>Decision cmp</th><th>µs</th></tr>` + R.paper.map(p => `<tr><td>${esc(p.ds)}</td><td>${esc(p.alg)}</td><td>${esc(p.v)}</td><td>${p.cmp}</td><td>${fmt(p.t)}</td></tr>`).join("");
+  $("reptbl").innerHTML = `<tr><th>Regime</th><th>WQ vs DBDAA (min–max)</th><th>WQ vs Classic (min–max)</th><th>Runs</th></tr>` + R.repeat.map(r => `<tr><td>${lab(r.w)}</td><td>${r.d0.toFixed(2)}–${r.d1.toFixed(2)}×</td><td>${r.c0.toFixed(2)}–${r.c1.toFixed(2)}×</td><td>${r.k}</td></tr>`).join("");
+}
+$("rtabs").onclick = e => { const r = e.target.dataset.r; if (!r) return; REG = r; drawResults(); };
+const ro = new ResizeObserver(() => { if (location.hash === "#results") drawResults(); });
+ro.observe($("ct"));
+
+/* ---------------- findings ---------------- */
+function drawFindings() {
+  $("rlede").textContent = R.lede;
+  $("kfig").innerHTML = R.kfig.map(k => `<div><b class="big">${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join("");
+  $("f1").innerHTML = `<tr><th>Flaw of Classic Banker's</th><th>Evidence</th><th>How DBDAA addresses it</th></tr>` + R.f1.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("");
+  $("f2").innerHTML = `<tr><th>Flaw of DBDAA</th><th>Evidence</th><th>How DBDAA-WQ fixes it</th><th>Measured effect</th></tr>` + R.f2.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join("");
+  $("lim").innerHTML = R.lim.map(t => `<li>${esc(t)}</li>`).join("");
+}
+
+/* ---------------- boot ---------------- */
+async function boot() {
+  route();
+  drawFindings();
+  try {
+    const bytes = Uint8Array.from(atob(WASM_B64), c => c.charCodeAt(0));
+    const {instance} = await WebAssembly.instantiate(bytes, {env: {}});
+    W = instance.exports;
+    I32 = new Int32Array(W.memory.buffer);
+    loadScenario();
+  } catch (err) {
+    $("status").textContent = "The WebAssembly core could not start in this browser: " + err.message;
+  }
+}
+boot();
+}
+</script>
+</body>
+</html>

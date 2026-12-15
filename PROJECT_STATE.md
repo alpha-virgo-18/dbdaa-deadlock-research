@@ -67,8 +67,11 @@ flaws of Tier 1 and Tier 2, and how does each tier fix them?
   * "Flaws in existing algorithms and how we fixed them", covering Classic → DBDAA C1–C4 and
     DBDAA → DBDAA-WQ F1–F7.
   * "Benefits of our improved algorithm", with numbers per regime plus the limits.
-* [ ] Phase 7: demo. Plan: a static web app with the C core compiled to WebAssembly (zig), so the
-  demo runs the exact code that was benchmarked; publish it as an artifact.
+* [x] **Phase 7** (`docs/06_phase7_demo.md`). Web app "Deadlock avoidance lab": https://claude.ai/artifact/Vw3yakHFtHNRg2m343FEkm
+  * Artifact slug `ea4be13b-04b5-4b5e-a8e4-7e30073e376e`. Rebuild with `python -P web/build_web.py`,
+    then republish `web/index.html`.
+  * It runs `dl_core.c` compiled to WASM (`src/wasm_api.c`); trace hooks are compiled out of the
+    benchmark builds.
 * [ ] Phase 8: report, demo, final code zip.
 
 ## Fair-comparison rules adopted (keep them consistent)

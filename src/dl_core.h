@@ -49,6 +49,10 @@ enum { DL_ORDER_ARRIVAL = 0, DL_ORDER_SRQ = 1 };
 /* Tier-3 option: when parked processes are re-queued */
 enum { DL_WAKE_CYCLE = 0, DL_WAKE_EAGER = 1 };
 
+/* trace events (only emitted by a build compiled with DL_TRACE=1, used by
+ * the web demo's step-through; benchmark builds compile them out) */
+enum { DL_EV_CYCLE = 1, DL_EV_OK = 2, DL_EV_FAIL = 3, DL_EV_RETRY = 4, DL_EV_PARK = 5, DL_EV_WAKE = 6 };
+
 /* number of ints the caller must provide as workspace */
 static inline long dl_ws_ints(int n, int d) { return (long)(d + 8) * n + 6L * d + 272; }
 

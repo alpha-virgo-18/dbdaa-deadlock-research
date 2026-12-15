@@ -20,3 +20,4 @@ sample_report_in/
 .DS_Store
 Thumbs.db
 .vscode/
+web/dl_core.wasm

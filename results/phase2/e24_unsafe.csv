@@ -1,0 +1,8 @@
+variant,cycle_cap,verdict,placed,left_in_PUS,cycles_run,decision_cmp
+classic,0,UNSAFE,95,5,5,781
+dbdaa_fixed,0,UNSAFE,95,5,2,124
+dbdaa_literal,10,NONE(still looping),95,5,10,204
+dbdaa_literal,100,NONE(still looping),95,5,100,1104
+dbdaa_literal,1000,NONE(still looping),95,5,1000,10104
+dbdaa_literal,10000,NONE(still looping),95,5,10000,100104
+dbdaa_literal,100000,NONE(still looping),95,5,100000,1000104

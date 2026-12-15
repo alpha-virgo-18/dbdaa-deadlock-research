@@ -1,0 +1,86 @@
+== E2.0 differential correctness test ==
+  instances: 20000 (of which UNSAFE: 7076)  failures: 0  -> Classic and DBDAA verdicts identical, every sequence valid, counted==timed build
+
+== E2.1 Finding A: the old 'generous' generator (Available = 8n+20) ==
+     n |   classic_ff  classic_pap |  dbdaa_cmp  dbdaa_ops |     cl/n     db/n
+    10 |           50           50 |         10        150 |     5.00     1.00
+    25 |          125          125 |         25        415 |     5.00     1.00
+    50 |          250          250 |         50        871 |     5.00     1.00
+   100 |          500          500 |        100       1829 |     5.00     1.00
+   200 |         1000         1000 |        200       3829 |     5.00     1.00
+   400 |         2000         2000 |        400       8026 |     5.00     1.00
+   800 |         4000         4000 |        800      16720 |     5.00     1.00
+  1600 |         8000         8000 |       1600      34824 |     5.00     1.00
+  3200 |        16000        16000 |       3200      72298 |     5.00     1.00
+  -> Classic = exactly 5n and DBDAA = exactly n: single pass, the best case only.
+
+== E2.4 unsafe state: paper-literal DBDAA has no UNSAFE exit (flaw F5) ==
+  Classic Banker's         : verdict=UNSAFE after 5 passes, 95 of 100 placed, 781 comparisons
+  DBDAA + our no-progress exit: verdict=UNSAFE after 2 cycles, 95 placed, PUS=5, 124 comparisons
+  DBDAA paper-literal, cap=    10 cycles: stopped only by the cap: cycles=10, PUS=5 still waiting, 204 comparisons, verdict never 'unsafe'
+  DBDAA paper-literal, cap=   100 cycles: stopped only by the cap: cycles=100, PUS=5 still waiting, 1104 comparisons, verdict never 'unsafe'
+  DBDAA paper-literal, cap=  1000 cycles: stopped only by the cap: cycles=1000, PUS=5 still waiting, 10104 comparisons, verdict never 'unsafe'
+  DBDAA paper-literal, cap= 10000 cycles: stopped only by the cap: cycles=10000, PUS=5 still waiting, 100104 comparisons, verdict never 'unsafe'
+  DBDAA paper-literal, cap=100000 cycles: stopped only by the cap: cycles=100000, PUS=5 still waiting, 1000104 comparisons, verdict never 'unsafe'
+
+== E2.3 adversarial chain vs DBDAA's SRQ ordering (flaw F4) ==
+     n |  classic_chk   passes     cl_cmp |    dbdaa_chk   cycles     db_cmp | classic_us   dbdaa_us
+    10 |           18        3         58 |           55       10        199 |       0.21       2.64
+    25 |          165       12        265 |          325       25       1399 |       1.00      15.30
+    50 |          537       21        737 |         1275       50       5899 |       3.05      75.89
+   100 |         2719       50       3119 |         5050      100      24274 |      22.52     240.79
+   200 |        10387       99      11187 |        20100      200      98524 |     120.24    1254.70
+   400 |        40567      200      42167 |        80200      400     397024 |     444.36    3934.60
+   800 |       164468      410     167668 |       320400      800    1594024 |    1838.95   15582.60
+  1600 |       645282      806     651682 |      1280800     1600    6388024 |    7540.70   61952.60
+  3200 |      2585498     1618    2598298 |      5121600     3200   25576024 |   31031.40  248740.40
+  -> DBDAA needs exactly n cycles and n(n+1)/2 checks: Theta(n^2) checks, not the O(n(d+d/2)) of Table 9.
+
+== E2.2 dependency-contention sweep (d=5, 5 seeds per point) ==
+    c      n | classic_ff_cmp classic_pap_cmp      dbdaa_cmp | classic_us   dbdaa_us | db/cl time
+ 0.00     10 |             50             50             15 |       0.18       0.90 |      4.88
+ 0.00     25 |            125            125             27 |       0.45       2.40 |      5.35
+ 0.00     50 |            250            250             54 |       0.73       5.31 |      7.31
+ 0.00    100 |            500            500            102 |       1.41       9.81 |      6.97
+ 0.00    200 |           1000           1000            201 |       2.75      21.02 |      7.63
+ 0.00    400 |           2000           2000            401 |       5.49      45.74 |      8.33
+ 0.00    800 |           4000           4000            801 |      12.28     106.90 |      8.71
+ 0.00   1600 |           8000           8000           1601 |      22.02     222.70 |     10.11
+ 0.00   3200 |          16000          16000           3200 |      44.10     492.05 |     11.16
+ 0.25     10 |             53             61             18 |       0.19       0.82 |      4.44
+ 0.25     25 |            144            227             27 |       0.44       2.11 |      4.76
+ 0.25     50 |            294            525             59 |       0.92       5.32 |      5.80
+ 0.25    100 |            592           1696            111 |       1.78       9.80 |      5.50
+ 0.25    200 |           1246           5335            205 |       3.88      21.14 |      5.45
+ 0.25    400 |           2523          16025            411 |       7.96      46.08 |      5.79
+ 0.25    800 |           5286          62488            806 |      17.32     101.26 |      5.85
+ 0.25   1600 |          10929         216649           1603 |      40.31     226.27 |      5.61
+ 0.25   3200 |          22023         792603           3209 |     114.75     546.07 |      4.76
+ 0.50     10 |             60             98             21 |       0.20       0.83 |      4.17
+ 0.50     25 |            164            417             34 |       0.49       2.15 |      4.34
+ 0.50     50 |            360           1236             64 |       1.05       5.34 |      5.09
+ 0.50    100 |            778           4361            112 |       2.22       9.85 |      4.43
+ 0.50    200 |           1660          15766            212 |       5.13      21.22 |      4.14
+ 0.50    400 |           3346          53003            404 |      11.42      46.29 |      4.05
+ 0.50    800 |           7065         206794            815 |      31.61     100.62 |      3.18
+ 0.50   1600 |          14956         816054           1611 |      80.51     226.95 |      2.82
+ 0.50   3200 |          30926        3262485           3225 |     178.10     500.82 |      2.81
+ 0.75     10 |             73            160             33 |       0.24       0.89 |      3.77
+ 0.75     25 |            194            583             49 |       0.57       2.22 |      3.89
+ 0.75     50 |            444           2041            100 |       1.25       5.84 |      4.68
+ 0.75    100 |            987           7460            131 |       2.92      10.16 |      3.48
+ 0.75    200 |           2311          27703            305 |       7.02      22.54 |      3.21
+ 0.75    400 |           4874         117207            448 |      25.06      46.49 |      1.86
+ 0.75    800 |          10668         442811           1147 |      72.55     107.32 |      1.48
+ 0.75   1600 |          23660        1818976           2285 |     174.09     239.56 |      1.38
+ 0.75   3200 |          52048        7359483           5800 |     362.91     541.05 |      1.49
+ 1.00     10 |            101            146             70 |       0.32       1.31 |      4.07
+ 1.00     25 |            366            953            256 |       1.19       4.82 |      4.05
+ 1.00     50 |           1377           3356            924 |       4.56      23.44 |      5.14
+ 1.00    100 |           4783          13113           3646 |      35.07      68.75 |      1.96
+ 1.00    200 |          18474          49409          15120 |     158.42     255.91 |      1.62
+ 1.00    400 |          72187         209424          59537 |     621.85     982.52 |      1.58
+ 1.00    800 |         282700         808287         253269 |    2344.46    4091.28 |      1.75
+ 1.00   1600 |        1124661        3233274        1009044 |   10436.80   16153.22 |      1.55
+ 1.00   3200 |        4469115       12816007        4049780 |   49637.34   64650.24 |      1.30
+

@@ -1,0 +1,85 @@
+TSC: 0.4340 ns/tick, empty timer pair = 50.0 ticks (21.7 ns), subtracted per timed region
+
+== Part A: section profile of the ORIGINAL benchmark_scale.c implementations (median of 201 runs) ==
+  generous   Classic  n=100   TOTAL     34.05 us (sections sum 16.81 us)
+      malloc (per-process rows)           8.43 us   50.1%
+      Need/Max_Need/Work compute          2.49 us   14.8%
+      per-process check                   0.95 us    5.6%
+      release (Available += Alloc)        0.93 us    5.6%
+      free                                4.01 us   23.8%
+  generous   DBDAA    n=100   TOTAL     47.29 us (sections sum 23.71 us)
+      malloc (per-process rows)           9.11 us   38.4%
+      Need/Max_Need/Work compute          3.55 us   15.0%
+      SRQ sort (insertion)                3.19 us   13.5%
+      per-process check                   2.11 us    8.9%
+      release (Available += Alloc)        1.27 us    5.4%
+      queue rebuild per cycle             0.03 us    0.1%
+      free                                4.45 us   18.8%
+  generous   Classic  n=400   TOTAL    138.02 us (sections sum 69.31 us)
+      malloc (per-process rows)          33.03 us   47.7%
+      Need/Max_Need/Work compute          9.87 us   14.2%
+      per-process check                   5.77 us    8.3%
+      release (Available += Alloc)        5.93 us    8.6%
+      free                               14.70 us   21.2%
+  generous   DBDAA    n=400   TOTAL    216.86 us (sections sum 123.35 us)
+      malloc (per-process rows)          33.61 us   27.2%
+      Need/Max_Need/Work compute         14.79 us   12.0%
+      SRQ sort (insertion)               43.85 us   35.5%
+      per-process check                   9.33 us    7.6%
+      release (Available += Alloc)        6.29 us    5.1%
+      queue rebuild per cycle             0.15 us    0.1%
+      free                               15.33 us   12.4%
+  generous   Classic  n=1600  TOTAL    597.68 us (sections sum 322.22 us)
+      malloc (per-process rows)         161.52 us   50.1%
+      Need/Max_Need/Work compute         40.58 us   12.6%
+      per-process check                  22.78 us    7.1%
+      release (Available += Alloc)       24.65 us    7.6%
+      free                               72.69 us   22.6%
+  generous   DBDAA    n=1600  TOTAL   1399.70 us (sections sum 1019.44 us)
+      malloc (per-process rows)         162.13 us   15.9%
+      Need/Max_Need/Work compute         63.45 us    6.2%
+      SRQ sort (insertion)              631.38 us   61.9%
+      per-process check                  46.20 us    4.5%
+      release (Available += Alloc)       34.75 us    3.4%
+      queue rebuild per cycle             0.39 us    0.0%
+      free                               81.14 us    8.0%
+  dep_c0.5   Classic  n=400   TOTAL    211.16 us (sections sum 81.22 us)
+      malloc (per-process rows)          31.98 us   39.4%
+      Need/Max_Need/Work compute         10.27 us   12.6%
+      per-process check                  16.24 us   20.0%
+      release (Available += Alloc)        7.81 us    9.6%
+      free                               14.93 us   18.4%
+  dep_c0.5   DBDAA    n=400   TOTAL    228.93 us (sections sum 135.83 us)
+      malloc (per-process rows)          33.14 us   24.4%
+      Need/Max_Need/Work compute         16.10 us   11.9%
+      SRQ sort (insertion)               52.04 us   38.3%
+      per-process check                   9.90 us    7.3%
+      release (Available += Alloc)        8.89 us    6.5%
+      queue rebuild per cycle             0.11 us    0.1%
+      free                               15.64 us   11.5%
+
+== Part B: stage decomposition of the fair core DBDAA (merge-sort SRQ, no malloc) ==
+  dep_c0.0       n=100   d=5  DBDAA total      8.42 us | Max_Need    0.45 ( 5.3%)  sort     4.92 (58.4%)  cycle-loop      2.51 (29.9%) [of which paired argmax/argmin check     1.27 = 15.1% of total]  sum-of-stages 7.88 (-6.4%) | Classic     1.49 us
+  dep_c0.0       n=400   d=5  DBDAA total     40.20 us | Max_Need    1.71 ( 4.2%)  sort    26.49 (65.9%)  cycle-loop      9.84 (24.5%) [of which paired argmax/argmin check     5.07 = 12.6% of total]  sum-of-stages 38.04 (-5.4%) | Classic     6.03 us
+  dep_c0.0       n=1600  d=5  DBDAA total    201.89 us | Max_Need    6.74 ( 3.3%)  sort   144.57 (71.6%)  cycle-loop     39.94 (19.8%) [of which paired argmax/argmin check    20.37 = 10.1% of total]  sum-of-stages 191.25 (-5.3%) | Classic    24.06 us
+  dep_c0.0       n=3200  d=5  DBDAA total    429.09 us | Max_Need   13.45 ( 3.1%)  sort   317.89 (74.1%)  cycle-loop     79.36 (18.5%) [of which paired argmax/argmin check    40.45 =  9.4% of total]  sum-of-stages 410.70 (-4.3%) | Classic    47.95 us
+  dep_c0.5       n=100   d=5  DBDAA total      8.64 us | Max_Need    0.45 ( 5.2%)  sort     5.12 (59.2%)  cycle-loop      2.55 (29.5%) [of which paired argmax/argmin check     1.32 = 15.3% of total]  sum-of-stages 8.11 (-6.1%) | Classic     2.25 us
+  dep_c0.5       n=400   d=5  DBDAA total     41.05 us | Max_Need    1.71 ( 4.2%)  sort    27.23 (66.3%)  cycle-loop     10.52 (25.6%) [of which paired argmax/argmin check     5.64 = 13.7% of total]  sum-of-stages 39.46 (-3.9%) | Classic    14.07 us
+  dep_c0.5       n=1600  d=5  DBDAA total    207.79 us | Max_Need    6.75 ( 3.2%)  sort   146.93 (70.7%)  cycle-loop     40.06 (19.3%) [of which paired argmax/argmin check    20.63 =  9.9% of total]  sum-of-stages 193.74 (-6.8%) | Classic    95.16 us
+  dep_c0.5       n=3200  d=5  DBDAA total    459.80 us | Max_Need   13.46 ( 2.9%)  sort   349.35 (76.0%)  cycle-loop     79.69 (17.3%) [of which paired argmax/argmin check    39.19 =  8.5% of total]  sum-of-stages 442.50 (-3.8%) | Classic   210.78 us
+  dep_c1.0       n=100   d=5  DBDAA total     45.44 us | Max_Need    0.45 ( 1.0%)  sort     5.04 (11.1%)  cycle-loop     38.76 (85.3%) [of which paired argmax/argmin check    29.73 = 65.4% of total]  sum-of-stages 44.25 (-2.6%) | Classic    37.65 us
+  dep_c1.0       n=400   d=5  DBDAA total    684.41 us | Max_Need    1.70 ( 0.2%)  sort    27.10 ( 4.0%)  cycle-loop    632.96 (92.5%) [of which paired argmax/argmin check   340.43 = 49.7% of total]  sum-of-stages 661.77 (-3.3%) | Classic   734.50 us
+  dep_c1.0       n=1600  d=5  DBDAA total  11133.40 us | Max_Need    6.80 ( 0.1%)  sort   151.68 ( 1.4%)  cycle-loop  10326.60 (92.8%) [of which paired argmax/argmin check  6140.30 = 55.2% of total]  sum-of-stages 10485.07 (-5.8%) | Classic 12087.20 us
+  generous       n=100   d=5  DBDAA total      8.26 us | Max_Need    0.45 ( 5.4%)  sort     4.80 (58.1%)  cycle-loop      2.52 (30.5%) [of which paired argmax/argmin check     1.29 = 15.6% of total]  sum-of-stages 7.76 (-6.0%) | Classic     1.57 us
+  generous       n=400   d=5  DBDAA total     39.24 us | Max_Need    1.71 ( 4.3%)  sort    25.65 (65.4%)  cycle-loop     10.51 (26.8%) [of which paired argmax/argmin check     5.63 = 14.3% of total]  sum-of-stages 37.87 (-3.5%) | Classic     6.10 us
+  generous       n=1600  d=5  DBDAA total    195.04 us | Max_Need    6.74 ( 3.5%)  sort   135.97 (69.7%)  cycle-loop     39.57 (20.3%) [of which paired argmax/argmin check    20.27 = 10.4% of total]  sum-of-stages 182.29 (-6.5%) | Classic    24.18 us
+  generous       n=3200  d=5  DBDAA total    430.61 us | Max_Need   13.51 ( 3.1%)  sort   319.95 (74.3%)  cycle-loop     79.96 (18.6%) [of which paired argmax/argmin check    40.78 =  9.5% of total]  sum-of-stages 413.42 (-4.0%) | Classic    47.92 us
+
+== Part C: d-sweep, n=400, full-path workload (paper Table 7 behaviour) ==
+   d |   cl_dec/p   cl_ops/p      cl_us            |   db_dec/p  db_scan/p   db_ops/p      db_us |   db/cl
+   2 |       2.00       2.00       3.71            |       1.64       3.00      12.23      36.96 |    9.97
+   4 |       4.00       4.00       4.18            |       4.04      10.93      22.57      45.95 |   10.99
+   8 |       8.00       8.00       5.76            |       7.88      37.39      52.90      70.63 |   12.27
+  16 |      16.00      16.00       8.89            |      15.55     132.61     155.77     216.52 |   24.36
+  32 |      32.00      32.00      13.36            |      30.75     488.99     527.36     723.45 |   54.16
+  64 |      64.00      64.00      26.36            |      61.49    1871.60    1940.69    2254.40 |   85.51

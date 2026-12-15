@@ -29,11 +29,20 @@ flaws of Tier 1 and Tier 2, and how does each tier fix them?
   counts cycle 1 only, with short-circuit counting (10/36/70). The full DBDAA totals are 10/38/84.
   The previous summary's "exact sequence match" and "tie-breaking" explanations were corrected.
   `dbdaa.c` timing is invalid because of a printf inside the timed region.
-* [ ] Phase 2: contention generator, sweep of scarcity × n (and d). Must include an adversarial
-  "chain" instance (F4) and an unsafe instance (F5).
-* [ ] Phase 3: profiling with a proper timing method: many repetitions, report the median, no
-  malloc or printf inside the timed region, warm-up runs, interleaved order. Count "hidden"
-  element operations (the argmax/argmin scans) as well as counted comparisons.
+* [x] **Phase 2** (`docs/02_phase2_phase3.md`). Dependency-contention generator with knob c.
+  * The sweep covers c ∈ {0, .25, .5, .75, 1} × n ∈ {10 … 3,200}. Classic's O(n²d) appears at
+    c = 1.
+  * DBDAA is slower than Classic in wall-clock time in all 45 cells (1.3–11.2×).
+  * Adversarial chain: DBDAA needs n cycles and n(n+1)/2 checks (F4).
+  * Paper-literal DBDAA never reports UNSAFE (F5).
+  * 20,000-state differential test: 0 failures.
+* [x] **Phase 3.**
+  * The SRQ sort is 62–79% of DBDAA's time in loose and moderate contention, and 81–91% of its
+    extra time over Classic in the original code. The previous session's "sort is not the cause"
+    was wrong.
+  * Blind re-check cycles are 88–99% in tight contention.
+  * The paired check is O(d²): 85× slower than Classic at d = 64.
+  * Bottleneck = DBDAA's queue discipline.
 * [ ] Phase 4: choose and implement Tier 3. Candidates A, B and C are in docs/01 §3; choose by
   evidence only.
 * [ ] Phase 5: three-way benchmark with tables and charts.

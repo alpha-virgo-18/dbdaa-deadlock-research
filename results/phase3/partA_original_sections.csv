@@ -1,0 +1,57 @@
+workload,alg,n,section,median_us,share_pct
+generous,classic_original,100,malloc (per-process rows),8.4297,50.14
+generous,classic_original,100,Need/Max_Need/Work compute,2.4904,14.81
+generous,classic_original,100,per-process check,0.9488,5.64
+generous,classic_original,100,release (Available += Alloc),0.9340,5.56
+generous,classic_original,100,free,4.0095,23.85
+generous,classic_original,100,TOTAL,34.0450,100
+generous,dbdaa_original,100,malloc (per-process rows),9.1093,38.42
+generous,dbdaa_original,100,Need/Max_Need/Work compute,3.5451,14.95
+generous,dbdaa_original,100,SRQ sort (insertion),3.1918,13.46
+generous,dbdaa_original,100,per-process check,2.1076,8.89
+generous,dbdaa_original,100,release (Available += Alloc),1.2726,5.37
+generous,dbdaa_original,100,queue rebuild per cycle,0.0286,0.12
+generous,dbdaa_original,100,free,4.4540,18.79
+generous,dbdaa_original,100,TOTAL,47.2915,100
+generous,classic_original,400,malloc (per-process rows),33.0303,47.66
+generous,classic_original,400,Need/Max_Need/Work compute,9.8741,14.25
+generous,classic_original,400,per-process check,5.7691,8.32
+generous,classic_original,400,release (Available += Alloc),5.9331,8.56
+generous,classic_original,400,free,14.7022,21.21
+generous,classic_original,400,TOTAL,138.0161,100
+generous,dbdaa_original,400,malloc (per-process rows),33.6136,27.25
+generous,dbdaa_original,400,Need/Max_Need/Work compute,14.7925,11.99
+generous,dbdaa_original,400,SRQ sort (insertion),43.8497,35.55
+generous,dbdaa_original,400,per-process check,9.3281,7.56
+generous,dbdaa_original,400,release (Available += Alloc),6.2873,5.10
+generous,dbdaa_original,400,queue rebuild per cycle,0.1502,0.12
+generous,dbdaa_original,400,free,15.3333,12.43
+generous,dbdaa_original,400,TOTAL,216.8578,100
+generous,classic_original,1600,malloc (per-process rows),161.5203,50.13
+generous,classic_original,1600,Need/Max_Need/Work compute,40.5763,12.59
+generous,classic_original,1600,per-process check,22.7846,7.07
+generous,classic_original,1600,release (Available += Alloc),24.6466,7.65
+generous,classic_original,1600,free,72.6873,22.56
+generous,classic_original,1600,TOTAL,597.6847,100
+generous,dbdaa_original,1600,malloc (per-process rows),162.1280,15.90
+generous,dbdaa_original,1600,Need/Max_Need/Work compute,63.4460,6.22
+generous,dbdaa_original,1600,SRQ sort (insertion),631.3782,61.93
+generous,dbdaa_original,1600,per-process check,46.1995,4.53
+generous,dbdaa_original,1600,release (Available += Alloc),34.7473,3.41
+generous,dbdaa_original,1600,queue rebuild per cycle,0.3950,0.04
+generous,dbdaa_original,1600,free,81.1430,7.96
+generous,dbdaa_original,1600,TOTAL,1399.7030,100
+dep_c0.5,classic_original,400,malloc (per-process rows),31.9773,39.37
+dep_c0.5,classic_original,400,Need/Max_Need/Work compute,10.2673,12.64
+dep_c0.5,classic_original,400,per-process check,16.2361,19.99
+dep_c0.5,classic_original,400,release (Available += Alloc),7.8125,9.62
+dep_c0.5,classic_original,400,free,14.9314,18.38
+dep_c0.5,classic_original,400,TOTAL,211.1617,100
+dep_c0.5,dbdaa_original,400,malloc (per-process rows),33.1405,24.40
+dep_c0.5,dbdaa_original,400,Need/Max_Need/Work compute,16.1015,11.85
+dep_c0.5,dbdaa_original,400,SRQ sort (insertion),52.0424,38.31
+dep_c0.5,dbdaa_original,400,per-process check,9.9010,7.29
+dep_c0.5,dbdaa_original,400,release (Available += Alloc),8.8906,6.55
+dep_c0.5,dbdaa_original,400,queue rebuild per cycle,0.1137,0.08
+dep_c0.5,dbdaa_original,400,free,15.6449,11.52
+dep_c0.5,dbdaa_original,400,TOTAL,228.9342,100

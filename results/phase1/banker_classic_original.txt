@@ -1,0 +1,32 @@
+---- fail-fast (realistic) variant ----
+== Classic Banker's Algorithm (fail-fast) : Best case (Table 2) ==
+Safe sequence: P7, P9, P10, P1, P2, P3, P4, P5, P6, P8
+Comparisons : 60
+Time        : 1.200 microseconds
+
+== Classic Banker's Algorithm (fail-fast) : Average case (Table 3) ==
+Safe sequence: P4, P5, P6, P1, P2, P3, P8, P9, P10, P7
+Comparisons : 58
+Time        : 1.000 microseconds
+
+== Classic Banker's Algorithm (fail-fast) : Worst case (Table 4) ==
+Safe sequence: P3, P2, P7, P4, P9, P1, P10, P5, P6, P8
+Comparisons : 85
+Time        : 1.500 microseconds
+
+---- full-scan (paper-convention) variant ----
+== Classic Banker's Algorithm (full-scan) : Best case (Table 2) ==
+Safe sequence: P7, P9, P10, P1, P2, P3, P4, P5, P6, P8
+Comparisons : 85
+Time        : 0.900 microseconds
+
+== Classic Banker's Algorithm (full-scan) : Average case (Table 3) ==
+Safe sequence: P4, P5, P6, P1, P2, P3, P8, P9, P10, P7
+Comparisons : 90
+Time        : 0.900 microseconds
+
+== Classic Banker's Algorithm (full-scan) : Worst case (Table 4) ==
+Safe sequence: P3, P2, P7, P4, P9, P1, P10, P5, P6, P8
+Comparisons : 170
+Time        : 1.600 microseconds
+

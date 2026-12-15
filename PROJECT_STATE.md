@@ -1,0 +1,51 @@
+# PROJECT STATE / HANDOFF (living document, updated after every phase)
+
+Use this file as the master prompt if work continues in a new chat: paste it in with the project
+folder and say "continue from the next open phase".
+
+## Project
+This is an OS course research project on deadlock avoidance by Huzaifa (BSSE). The instructor
+permits AI use. Every claim needs a citation or a benchmark number measured in this project.
+
+* Tier 1: Classic Banker's safety algorithm (Silberschatz).
+* Tier 2: DBDAA. Zohora, Farhin & Kaiser, PLOS ONE 19(9):e0310807 (2024). The PDF is in `paper/`.
+* Tier 3: our own scoped improvement over DBDAA. Phase 3's profiling evidence decides what it is.
+
+The professor's two questions: (1) What does our improvement measurably gain? (2) What were the
+flaws of Tier 1 and Tier 2, and how does each tier fix them?
+
+## Folder layout
+* `src_original/`: the code from the zip, **never modified**.
+* `src/`: new code in this session.
+* `build/`: compiled .exe files, made with `python -m ziglang cc -O2 -std=c11`.
+* `results/phaseN/`: raw terminal output, CSV files, charts.
+* `docs/`: write-ups. `01_paper_evaluation_and_phase1.md` covers the paper flaws F1–F8 and the
+  Phase 1 results.
+* `paper/`: the paper PDF and its extracted text.
+
+## Phase status
+* [x] **Phase 1, baseline.** All 6 Table 8 numbers and all sequences reproduce exactly
+  (`src/phase1_reconcile.c`). Classic = restart-at-P1 + full-scan (85/100/125). DBDAA = Table 8
+  counts cycle 1 only, with short-circuit counting (10/36/70). The full DBDAA totals are 10/38/84.
+  The previous summary's "exact sequence match" and "tie-breaking" explanations were corrected.
+  `dbdaa.c` timing is invalid because of a printf inside the timed region.
+* [ ] Phase 2: contention generator, sweep of scarcity × n (and d). Must include an adversarial
+  "chain" instance (F4) and an unsafe instance (F5).
+* [ ] Phase 3: profiling with a proper timing method: many repetitions, report the median, no
+  malloc or printf inside the timed region, warm-up runs, interleaved order. Count "hidden"
+  element operations (the argmax/argmin scans) as well as counted comparisons.
+* [ ] Phase 4: choose and implement Tier 3. Candidates A, B and C are in docs/01 §3; choose by
+  evidence only.
+* [ ] Phase 5: three-way benchmark with tables and charts.
+* [ ] Phase 6: two analysis sections.
+* [ ] Phase 7: demo. Plan: a static web app with the C core compiled to WebAssembly (zig), so the
+  demo runs the exact code that was benchmarked; publish it as an artifact.
+* [ ] Phase 8: report, demo, final code zip.
+
+## Fair-comparison rules adopted (keep them consistent)
+* Report both counting conventions: the paper's (full-scan Classic, short-circuit DBDAA) and an
+  equal one (both short-circuit).
+* Every DBDAA count is a **complete** run: all cycles until every process is placed, or until a
+  cycle makes no progress, which means "UNSAFE".
+* Wall-clock timing: repeat ≥1000 times per instance and report median and IQR. Inputs are
+  allocated before the timer starts. Run the algorithms in interleaved order.

@@ -1,0 +1,32 @@
+=====================================================================
+ H1: Classic Banker's - which variant reproduces the paper's Table 8?
+=====================================================================
+Dataset            | Paper     | continue+fail-fast     continue+full-scan     restart+fail-fast      restart+full-scan     
+Best (Table 2)     | 85        | 60     seq:DIFF        85 (=) seq:DIFF        61     seq:match       85 (=) seq:match      
+Average (Table 3)  | 100       | 58     seq:DIFF        90     seq:DIFF        60     seq:match       100 (=) seq:match     
+Worst (Table 4)    | 125       | 85     seq:match       170     seq:match      72     seq:match       125 (=) seq:match     
+
+Restart+full-scan safe sequences vs. paper text:
+  Best (Table 2)     ours <P7, P1, P2, P4, P3, P5, P6, P8, P9, P10>
+                     paper<P7, P1, P2, P4, P3, P5, P6, P8, P9, P10>  -> EXACT MATCH
+  Average (Table 3)  ours <P4, P5, P6, P1, P2, P3, P8, P7, P9, P10>
+                     paper<P4, P5, P6, P1, P2, P3, P8, P7, P9, P10>  -> EXACT MATCH
+  Worst (Table 4)    ours <P3, P2, P7, P4, P9, P1, P10, P5, P6, P8>
+                     paper<P3, P2, P7, P4, P9, P1, P10, P5, P6, P8>  -> EXACT MATCH
+
+=====================================================================
+ H2: DBDAA - per-cycle comparison counts (short-circuit '||' counting)
+=====================================================================
+Dataset            | Paper  | cycle1   cycle2   TOTAL    | orig.counting | cycles
+Best (Table 2)     | 10     | 10       0        10       | 10            | 1   cycle-1 == paper (EXACT)
+Average (Table 3)  | 36     | 36       2        38       | 40            | 2   cycle-1 == paper (EXACT)
+Worst (Table 4)    | 70     | 70       14       84       | 84            | 2   cycle-1 == paper (EXACT)
+
+DBDAA cycle-1 Safe_Sequence / Primary_Unsafe_Sequence vs. paper text (p.15):
+  Best (Table 2)     Safe <P10, P7, P9, P4, P2, P1, P5, P3, P6, P8>  PUS <>  -> safe:MATCH pus:MATCH
+  Average (Table 3)  Safe <P4, P6, P5, P1, P2, P9, P8, P10>  PUS <P3, P7>  -> safe:MATCH pus:MATCH
+                     cycle-2 re-check resolves <P3, P7> using 2 more comparisons (NOT counted in the paper's Table 8)
+  Worst (Table 4)    Safe <P3, P2, P7, P4, P9, P1, P10, P5>  PUS <P6, P8>  -> safe:MATCH pus:MATCH
+                     cycle-2 re-check resolves <P6, P8> using 14 more comparisons (NOT counted in the paper's Table 8)
+
+OVERALL: H1 and H2 CONFIRMED - all 6 paper numbers and all sequences reproduced exactly

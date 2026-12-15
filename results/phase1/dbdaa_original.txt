@@ -1,0 +1,18 @@
+  (resolved in 1 cycle)
+== DBDAA : Best case (Table 2) ==
+Safe sequence: P10, P7, P9, P4, P2, P1, P5, P3, P6, P8
+Comparisons : 10
+Time        : 30.800 microseconds
+
+  (resolved in 2 cycles)
+== DBDAA : Average case (Table 3) ==
+Safe sequence: P4, P6, P5, P1, P2, P9, P8, P10, P3, P7
+Comparisons : 40
+Time        : 2.300 microseconds
+
+  (resolved in 2 cycles)
+== DBDAA : Worst case (Table 4) ==
+Safe sequence: P3, P2, P7, P4, P9, P1, P10, P5, P6, P8
+Comparisons : 84
+Time        : 2.100 microseconds
+

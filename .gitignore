@@ -1,0 +1,22 @@
+# build outputs
+build/
+*.exe
+*.pdb
+*.o
+*.obj
+*.wasm.tmp
+
+# python / temp
+__pycache__/
+*.pyc
+src/tmp_*.c
+*.tmp
+*~
+
+# user's private sample report (format reference only, not project content)
+sample_report_in/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

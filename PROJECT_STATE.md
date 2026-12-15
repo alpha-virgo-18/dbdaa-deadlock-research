@@ -43,8 +43,18 @@ flaws of Tier 1 and Tier 2, and how does each tier fix them?
   * Blind re-check cycles are 88–99% in tight contention.
   * The paired check is O(d²): 85× slower than Classic at d = 64.
   * Bottleneck = DBDAA's queue discipline.
-* [ ] Phase 4: choose and implement Tier 3. Candidates A, B and C are in docs/01 §3; choose by
-  evidence only.
+* [x] **Phase 4** (`docs/03_phase4_tier3_design.md`). Tier 3 = **DBDAA-WQ**: SRQ via radix sort,
+  plus a resource-indexed Primary_Unsafe_Sequence with a second chance, plus an explicit UNSAFE
+  verdict.
+  * Four design iterations, each driven by measurement: v1 eager, v2 cycle wake, v3 lazy heap,
+    v4 second chance (final). Ablations remain in the code: `abl_*`.
+  * Bound: ≤ n(d+2) checks.
+  * Verification: 50,000-state test, 0 failures.
+  * Paper datasets identical to DBDAA.
+  * At n = 3,200, faster than DBDAA by 3.1× / 3.0× / 2.7× / 58× / 273× (loose / moderate / high /
+    tight / adversarial). Classic is still fastest in the loose regime.
+  * Code: `dl_tier3()` in `src/dl_core.c`. Algorithm ids: `A_TIER3` and ablations `A_WQ_EAGER`,
+    `A_WQ_ARRIVAL`, `A_DBDAA_RADIX`, `A_DBDAA_NOSORT`, `A_TIER3_SIMPLE` (`src/algs.h`).
 * [ ] Phase 5: three-way benchmark with tables and charts.
 * [ ] Phase 6: two analysis sections.
 * [ ] Phase 7: demo. Plan: a static web app with the C core compiled to WebAssembly (zig), so the

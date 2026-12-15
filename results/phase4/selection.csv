@@ -1,0 +1,421 @@
+workload,n,seed,alg,decision_cmp,total_ops,checks,t_med_us
+loose c=0,10,0,classic_ff,50,50,10,0.1986
+loose c=0,10,0,dbdaa,19,174,10,0.8184
+loose c=0,10,0,abl_dbdaa_radix,19,177,10,0.7830
+loose c=0,10,0,abl_dbdaa_nosort,16,144,10,0.5264
+loose c=0,10,0,abl_wq_arrival,16,104,10,0.4694
+loose c=0,10,0,abl_wq_eager,19,177,10,0.8658
+loose c=0,10,0,dbdaa_wq,19,177,10,0.8057
+loose c=0,10,1,classic_ff,50,50,10,0.1965
+loose c=0,10,1,dbdaa,16,168,10,0.7978
+loose c=0,10,1,abl_dbdaa_radix,16,174,10,0.7814
+loose c=0,10,1,abl_dbdaa_nosort,16,144,10,0.5195
+loose c=0,10,1,abl_wq_arrival,16,104,10,0.4658
+loose c=0,10,1,abl_wq_eager,16,174,10,0.8411
+loose c=0,10,1,dbdaa_wq,16,174,10,0.7918
+loose c=0,10,2,classic_ff,50,50,10,0.1961
+loose c=0,10,2,dbdaa,10,155,10,0.7892
+loose c=0,10,2,abl_dbdaa_radix,10,160,10,0.7464
+loose c=0,10,2,abl_dbdaa_nosort,19,147,10,0.5327
+loose c=0,10,2,abl_wq_arrival,19,107,10,0.4688
+loose c=0,10,2,abl_wq_eager,10,160,10,0.7908
+loose c=0,10,2,dbdaa_wq,10,160,10,0.7672
+loose c=0,100,0,classic_ff,500,500,100,1.7252
+loose c=0,100,0,dbdaa,103,1871,100,9.8883
+loose c=0,100,0,abl_dbdaa_radix,103,1607,100,5.3340
+loose c=0,100,0,abl_dbdaa_nosort,109,1317,100,4.5729
+loose c=0,100,0,abl_wq_arrival,109,917,100,3.7024
+loose c=0,100,0,abl_wq_eager,103,1607,100,6.3752
+loose c=0,100,0,dbdaa_wq,103,1607,100,5.1928
+loose c=0,100,1,classic_ff,500,500,100,1.7333
+loose c=0,100,1,dbdaa,100,1860,100,9.8195
+loose c=0,100,1,abl_dbdaa_radix,100,1600,100,5.4365
+loose c=0,100,1,abl_dbdaa_nosort,106,1314,100,4.4482
+loose c=0,100,1,abl_wq_arrival,106,914,100,3.6571
+loose c=0,100,1,abl_wq_eager,100,1600,100,6.4902
+loose c=0,100,1,dbdaa_wq,100,1600,100,5.2867
+loose c=0,100,2,classic_ff,500,500,100,1.7319
+loose c=0,100,2,dbdaa,106,1867,100,9.7684
+loose c=0,100,2,abl_dbdaa_radix,106,1614,100,5.3041
+loose c=0,100,2,abl_dbdaa_nosort,109,1321,100,4.4520
+loose c=0,100,2,abl_wq_arrival,109,921,100,3.6622
+loose c=0,100,2,abl_wq_eager,106,1614,100,6.6156
+loose c=0,100,2,dbdaa_wq,106,1614,100,5.3377
+loose c=0,1000,0,classic_ff,5000,5000,1000,16.7039
+loose c=0,1000,0,dbdaa,1000,21463,1000,126.2625
+loose c=0,1000,0,abl_dbdaa_radix,1000,16000,1000,50.6578
+loose c=0,1000,0,abl_dbdaa_nosort,1003,13007,1000,44.3188
+loose c=0,1000,0,abl_wq_arrival,1003,9007,1000,36.2547
+loose c=0,1000,0,abl_wq_eager,1000,16000,1000,65.8438
+loose c=0,1000,0,dbdaa_wq,1000,16000,1000,49.7156
+loose c=0,1000,1,classic_ff,5000,5000,1000,17.0961
+loose c=0,1000,1,dbdaa,1000,21459,1000,128.0312
+loose c=0,1000,1,abl_dbdaa_radix,1000,16000,1000,50.0578
+loose c=0,1000,1,abl_dbdaa_nosort,1000,13000,1000,43.7281
+loose c=0,1000,1,abl_wq_arrival,1000,9000,1000,36.0453
+loose c=0,1000,1,abl_wq_eager,1000,16000,1000,64.6406
+loose c=0,1000,1,dbdaa_wq,1000,16000,1000,49.5500
+loose c=0,1000,2,classic_ff,5000,5000,1000,17.3133
+loose c=0,1000,2,dbdaa,1000,20525,1000,136.7187
+loose c=0,1000,2,abl_dbdaa_radix,1000,16000,1000,81.8578
+loose c=0,1000,2,abl_dbdaa_nosort,1003,13007,1000,74.4922
+loose c=0,1000,2,abl_wq_arrival,1003,9007,1000,64.0969
+loose c=0,1000,2,abl_wq_eager,1000,16000,1000,69.1906
+loose c=0,1000,2,dbdaa_wq,1000,16000,1000,54.9719
+loose c=0,3200,0,classic_ff,16000,16000,3200,54.5062
+loose c=0,3200,0,dbdaa,3200,74643,3200,501.4000
+loose c=0,3200,0,abl_dbdaa_radix,3200,51200,3200,163.6875
+loose c=0,3200,0,abl_dbdaa_nosort,3206,41614,3200,141.7875
+loose c=0,3200,0,abl_wq_arrival,3206,28814,3200,113.7438
+loose c=0,3200,0,abl_wq_eager,3200,51200,3200,213.9250
+loose c=0,3200,0,dbdaa_wq,3200,51200,3200,161.3750
+loose c=0,3200,1,classic_ff,16000,16000,3200,54.7531
+loose c=0,3200,1,dbdaa,3200,74606,3200,493.7875
+loose c=0,3200,1,abl_dbdaa_radix,3200,51200,3200,163.5250
+loose c=0,3200,1,abl_dbdaa_nosort,3209,41617,3200,144.5062
+loose c=0,3200,1,abl_wq_arrival,3209,28817,3200,114.2469
+loose c=0,3200,1,abl_wq_eager,3200,51200,3200,212.4188
+loose c=0,3200,1,dbdaa_wq,3200,51200,3200,158.9875
+loose c=0,3200,2,classic_ff,16000,16000,3200,53.5625
+loose c=0,3200,2,dbdaa,3200,74557,3200,491.3125
+loose c=0,3200,2,abl_dbdaa_radix,3200,51200,3200,160.7125
+loose c=0,3200,2,abl_dbdaa_nosort,3212,41628,3200,139.5313
+loose c=0,3200,2,abl_wq_arrival,3212,28828,3200,114.8219
+loose c=0,3200,2,abl_wq_eager,3200,51200,3200,211.1687
+loose c=0,3200,2,dbdaa_wq,3200,51200,3200,158.5937
+moderate c=0.5,10,0,classic_ff,61,61,17,0.2375
+moderate c=0.5,10,0,dbdaa,22,179,10,0.8177
+moderate c=0.5,10,0,abl_dbdaa_radix,22,184,10,0.7947
+moderate c=0.5,10,0,abl_dbdaa_nosort,40,236,17,0.7687
+moderate c=0.5,10,0,abl_wq_arrival,40,196,17,0.6902
+moderate c=0.5,10,0,abl_wq_eager,22,184,10,0.8429
+moderate c=0.5,10,0,dbdaa_wq,22,184,10,0.8150
+moderate c=0.5,10,1,classic_ff,63,63,16,0.2292
+moderate c=0.5,10,1,dbdaa,13,157,10,0.7572
+moderate c=0.5,10,1,abl_dbdaa_radix,13,167,10,0.7627
+moderate c=0.5,10,1,abl_dbdaa_nosort,28,204,16,0.6944
+moderate c=0.5,10,1,abl_wq_arrival,28,164,16,0.6350
+moderate c=0.5,10,1,abl_wq_eager,13,167,10,0.7962
+moderate c=0.5,10,1,dbdaa_wq,13,167,10,0.7736
+moderate c=0.5,10,2,classic_ff,72,72,19,0.2576
+moderate c=0.5,10,2,dbdaa,19,175,10,0.7859
+moderate c=0.5,10,2,abl_dbdaa_radix,19,181,10,0.7656
+moderate c=0.5,10,2,abl_dbdaa_nosort,37,241,19,0.8000
+moderate c=0.5,10,2,abl_wq_arrival,38,202,19,0.8013
+moderate c=0.5,10,2,abl_wq_eager,19,181,10,0.8651
+moderate c=0.5,10,2,dbdaa_wq,19,181,10,0.7976
+moderate c=0.5,100,0,classic_ff,789,789,316,2.8662
+moderate c=0.5,100,0,dbdaa,114,1895,101,9.7781
+moderate c=0.5,100,0,abl_dbdaa_radix,114,1638,101,5.2705
+moderate c=0.5,100,0,abl_dbdaa_nosort,583,3567,316,12.1449
+moderate c=0.5,100,0,abl_wq_arrival,666,3332,284,10.9059
+moderate c=0.5,100,0,abl_wq_eager,115,1639,101,6.3033
+moderate c=0.5,100,0,dbdaa_wq,114,1638,101,5.2119
+moderate c=0.5,100,1,classic_ff,733,733,264,2.6836
+moderate c=0.5,100,1,dbdaa,109,1891,100,9.8234
+moderate c=0.5,100,1,abl_dbdaa_radix,109,1621,100,5.2254
+moderate c=0.5,100,1,abl_dbdaa_nosort,459,3011,264,10.2809
+moderate c=0.5,100,1,abl_wq_arrival,543,2732,260,9.5723
+moderate c=0.5,100,1,abl_wq_eager,109,1621,100,6.4061
+moderate c=0.5,100,1,dbdaa_wq,109,1621,100,5.2449
+moderate c=0.5,100,2,classic_ff,716,716,255,2.6713
+moderate c=0.5,100,2,dbdaa,115,1888,100,9.8785
+moderate c=0.5,100,2,abl_dbdaa_radix,115,1631,100,5.4051
+moderate c=0.5,100,2,abl_dbdaa_nosort,459,2955,255,10.0695
+moderate c=0.5,100,2,abl_wq_arrival,538,2654,253,9.1309
+moderate c=0.5,100,2,abl_wq_eager,115,1631,100,6.3963
+moderate c=0.5,100,2,dbdaa_wq,115,1631,100,5.2707
+moderate c=0.5,1000,0,classic_ff,9321,9321,4417,52.1844
+moderate c=0.5,1000,0,dbdaa,1015,21745,1000,130.4813
+moderate c=0.5,1000,0,abl_dbdaa_radix,1015,18035,1000,53.5094
+moderate c=0.5,1000,0,abl_dbdaa_nosort,7983,47507,4417,161.0875
+moderate c=0.5,1000,0,abl_wq_arrival,6951,42774,2976,206.2625
+moderate c=0.5,1000,0,abl_wq_eager,1015,18035,1000,68.4563
+moderate c=0.5,1000,0,dbdaa_wq,1015,18035,1000,53.3719
+moderate c=0.5,1000,1,classic_ff,8919,8919,4164,47.3312
+moderate c=0.5,1000,1,dbdaa,1018,21733,1000,130.8188
+moderate c=0.5,1000,1,abl_dbdaa_radix,1018,18042,1000,53.4953
+moderate c=0.5,1000,1,abl_dbdaa_nosort,7434,44870,4164,151.8000
+moderate c=0.5,1000,1,abl_wq_arrival,6926,42477,2971,205.8312
+moderate c=0.5,1000,1,abl_wq_eager,1018,18042,1000,69.0594
+moderate c=0.5,1000,1,dbdaa_wq,1018,18042,1000,53.3859
+moderate c=0.5,1000,2,classic_ff,8871,8871,4004,49.5484
+moderate c=0.5,1000,2,dbdaa,1009,21739,1000,131.9937
+moderate c=0.5,1000,2,abl_dbdaa_radix,1009,18021,1000,53.6750
+moderate c=0.5,1000,2,abl_dbdaa_nosort,7177,43433,4004,147.5812
+moderate c=0.5,1000,2,abl_wq_arrival,6838,41811,2950,198.4500
+moderate c=0.5,1000,2,abl_wq_eager,1009,18021,1000,68.8031
+moderate c=0.5,1000,2,dbdaa_wq,1009,18021,1000,53.8234
+moderate c=0.5,3200,0,classic_ff,32912,32912,17465,215.5438
+moderate c=0.5,3200,0,dbdaa,3203,75535,3200,506.2500
+moderate c=0.5,3200,0,abl_dbdaa_radix,3203,57607,3200,172.2062
+moderate c=0.5,3200,0,abl_dbdaa_nosort,32020,184916,17465,620.1750
+moderate c=0.5,3200,0,abl_wq_arrival,22381,149535,9585,796.1500
+moderate c=0.5,3200,0,abl_wq_eager,3203,57607,3200,224.6375
+moderate c=0.5,3200,0,dbdaa_wq,3203,57607,3200,168.9937
+moderate c=0.5,3200,1,classic_ff,31121,31121,15752,206.1813
+moderate c=0.5,3200,1,dbdaa,3209,75565,3200,503.1250
+moderate c=0.5,3200,1,abl_dbdaa_radix,3209,57621,3200,171.7500
+moderate c=0.5,3200,1,abl_dbdaa_nosort,28463,167483,15752,564.4750
+moderate c=0.5,3200,1,abl_wq_arrival,22326,148947,9568,792.8000
+moderate c=0.5,3200,1,abl_wq_eager,3209,57621,3200,225.6375
+moderate c=0.5,3200,1,dbdaa_wq,3209,57621,3200,167.8563
+moderate c=0.5,3200,2,classic_ff,31962,31962,16527,209.8187
+moderate c=0.5,3200,2,dbdaa,3224,75633,3201,507.2000
+moderate c=0.5,3200,2,abl_dbdaa_radix,3224,57656,3201,169.8812
+moderate c=0.5,3200,2,abl_dbdaa_nosort,30022,175250,16527,588.6750
+moderate c=0.5,3200,2,abl_wq_arrival,22366,149562,9578,791.7750
+moderate c=0.5,3200,2,abl_wq_eager,3225,57657,3201,226.3562
+moderate c=0.5,3200,2,dbdaa_wq,3224,57656,3201,170.5250
+high c=0.75,10,0,classic_ff,69,69,21,0.2627
+high c=0.75,10,0,dbdaa,25,186,10,0.8258
+high c=0.75,10,0,abl_dbdaa_radix,25,191,10,0.7834
+high c=0.75,10,0,abl_dbdaa_nosort,56,288,21,0.9271
+high c=0.75,10,0,abl_wq_arrival,59,251,21,0.8378
+high c=0.75,10,0,abl_wq_eager,25,191,10,0.8751
+high c=0.75,10,0,dbdaa_wq,25,191,10,0.8254
+high c=0.75,10,1,classic_ff,65,65,17,0.2474
+high c=0.75,10,1,dbdaa,40,222,10,0.9322
+high c=0.75,10,1,abl_dbdaa_radix,40,226,10,0.8919
+high c=0.75,10,1,abl_dbdaa_nosort,61,269,17,0.8353
+high c=0.75,10,1,abl_wq_arrival,62,230,17,0.7791
+high c=0.75,10,1,abl_wq_eager,40,226,10,0.9548
+high c=0.75,10,1,dbdaa_wq,40,226,10,0.8977
+high c=0.75,10,2,classic_ff,63,63,18,0.2397
+high c=0.75,10,2,dbdaa,16,164,10,0.7417
+high c=0.75,10,2,abl_dbdaa_radix,16,174,10,0.7524
+high c=0.75,10,2,abl_dbdaa_nosort,38,238,18,0.8042
+high c=0.75,10,2,abl_wq_arrival,38,198,18,0.7195
+high c=0.75,10,2,abl_wq_eager,16,174,10,0.8134
+high c=0.75,10,2,dbdaa_wq,16,174,10,0.7623
+high c=0.75,100,0,classic_ff,1033,1033,445,3.5557
+high c=0.75,100,0,dbdaa,121,1910,100,9.8117
+high c=0.75,100,0,abl_dbdaa_radix,121,1849,100,6.0338
+high c=0.75,100,0,abl_dbdaa_nosort,862,4910,445,16.8531
+high c=0.75,100,0,abl_wq_arrival,721,3535,286,12.0109
+high c=0.75,100,0,abl_wq_eager,121,1849,100,7.0439
+high c=0.75,100,0,dbdaa_wq,121,1849,100,5.9572
+high c=0.75,100,1,classic_ff,930,930,374,3.4654
+high c=0.75,100,1,dbdaa,112,1896,100,9.8262
+high c=0.75,100,1,abl_dbdaa_radix,112,1828,100,5.9691
+high c=0.75,100,1,abl_dbdaa_nosort,725,4209,374,14.6211
+high c=0.75,100,1,abl_wq_arrival,696,3390,278,11.3703
+high c=0.75,100,1,abl_wq_eager,112,1828,100,7.2049
+high c=0.75,100,1,dbdaa_wq,112,1828,100,5.8902
+high c=0.75,100,2,classic_ff,1071,1071,489,3.7612
+high c=0.75,100,2,dbdaa,118,1895,100,9.9652
+high c=0.75,100,2,abl_dbdaa_radix,118,1834,100,6.1131
+high c=0.75,100,2,abl_dbdaa_nosort,963,5371,489,18.4203
+high c=0.75,100,2,abl_wq_arrival,782,3734,293,12.2922
+high c=0.75,100,2,abl_wq_eager,118,1834,100,7.1277
+high c=0.75,100,2,dbdaa_wq,118,1834,100,5.9529
+high c=0.75,1000,0,classic_ff,14204,14204,8079,115.0594
+high c=0.75,1000,0,dbdaa,1030,21778,1000,131.2187
+high c=0.75,1000,0,abl_dbdaa_radix,1030,18070,1000,53.9609
+high c=0.75,1000,0,abl_dbdaa_nosort,15373,84281,8079,283.4625
+high c=0.75,1000,0,abl_wq_arrival,7063,43321,2984,212.8563
+high c=0.75,1000,0,abl_wq_eager,1030,18070,1000,69.8719
+high c=0.75,1000,0,dbdaa_wq,1030,18070,1000,53.2547
+high c=0.75,1000,1,classic_ff,13912,13912,8013,109.2969
+high c=0.75,1000,1,dbdaa,1045,21857,1000,130.5937
+high c=0.75,1000,1,abl_dbdaa_radix,1045,18105,1000,53.7281
+high c=0.75,1000,1,abl_dbdaa_nosort,15403,83983,8013,283.3000
+high c=0.75,1000,1,abl_wq_arrival,7189,43670,2991,214.7000
+high c=0.75,1000,1,abl_wq_eager,1045,18105,1000,68.4531
+high c=0.75,1000,1,dbdaa_wq,1045,18105,1000,53.2156
+high c=0.75,1000,2,classic_ff,13816,13816,7985,108.2844
+high c=0.75,1000,2,dbdaa,1033,21792,1000,130.9875
+high c=0.75,1000,2,abl_dbdaa_radix,1033,18077,1000,53.6047
+high c=0.75,1000,2,abl_dbdaa_nosort,15276,83552,7985,280.9125
+high c=0.75,1000,2,abl_wq_arrival,7137,43576,2995,213.8125
+high c=0.75,1000,2,abl_wq_eager,1033,18077,1000,68.7344
+high c=0.75,1000,2,dbdaa_wq,1033,18077,1000,53.1703
+high c=0.75,3200,0,classic_ff,52093,52093,32514,418.7500
+high c=0.75,3200,0,dbdaa,3215,75530,3200,501.1000
+high c=0.75,3200,0,abl_dbdaa_radix,3215,57635,3200,170.2500
+high c=0.75,3200,0,abl_dbdaa_nosort,62306,335842,32514,1114.5000
+high c=0.75,3200,0,abl_wq_arrival,22535,150239,9589,799.6750
+high c=0.75,3200,0,abl_wq_eager,3215,57635,3200,224.9312
+high c=0.75,3200,0,dbdaa_wq,3215,57635,3200,169.2625
+high c=0.75,3200,1,classic_ff,50762,50762,31440,405.3125
+high c=0.75,3200,1,dbdaa,9673,107682,6381,603.8000
+high c=0.75,3200,1,abl_dbdaa_radix,9673,89649,6381,271.5625
+high c=0.75,3200,1,abl_dbdaa_nosort,60249,325273,31440,1080.0500
+high c=0.75,3200,1,abl_wq_arrival,22645,150658,9589,808.0500
+high c=0.75,3200,1,abl_wq_eager,23566,150381,6382,885.8750
+high c=0.75,3200,1,dbdaa_wq,9674,89650,6381,255.2500
+high c=0.75,3200,2,classic_ff,52269,52269,32714,414.0500
+high c=0.75,3200,2,dbdaa,3247,75697,3201,500.7375
+high c=0.75,3200,2,abl_dbdaa_radix,3247,57715,3201,169.4687
+high c=0.75,3200,2,abl_dbdaa_nosort,62610,337622,32714,1124.6000
+high c=0.75,3200,2,abl_wq_arrival,22534,150261,9591,798.3250
+high c=0.75,3200,2,abl_wq_eager,3249,57717,3201,223.8375
+high c=0.75,3200,2,dbdaa_wq,3247,57715,3201,169.7687
+tight c=1,10,0,classic_ff,92,92,33,0.3349
+tight c=1,10,0,dbdaa,59,264,12,1.0080
+tight c=1,10,0,abl_dbdaa_radix,59,269,12,0.9688
+tight c=1,10,0,abl_dbdaa_nosort,102,450,33,1.4070
+tight c=1,10,0,abl_wq_arrival,103,353,25,1.2110
+tight c=1,10,0,abl_wq_eager,61,271,12,1.0640
+tight c=1,10,0,dbdaa_wq,59,269,12,0.9849
+tight c=1,10,1,classic_ff,98,98,36,0.3551
+tight c=1,10,1,dbdaa,60,288,17,1.1193
+tight c=1,10,1,abl_dbdaa_radix,60,298,17,1.1128
+tight c=1,10,1,abl_dbdaa_nosort,98,458,36,1.4646
+tight c=1,10,1,abl_wq_arrival,102,343,26,1.2640
+tight c=1,10,1,abl_wq_eager,62,277,14,1.1498
+tight c=1,10,1,dbdaa_wq,68,306,17,1.1868
+tight c=1,10,2,classic_ff,87,87,30,0.3430
+tight c=1,10,2,dbdaa,62,322,21,1.2021
+tight c=1,10,2,abl_dbdaa_radix,62,332,21,1.2067
+tight c=1,10,2,abl_dbdaa_nosort,80,392,30,1.2939
+tight c=1,10,2,abl_wq_arrival,80,299,23,1.0854
+tight c=1,10,2,abl_wq_eager,70,311,17,1.2980
+tight c=1,10,2,dbdaa_wq,72,345,21,1.3010
+tight c=1,100,0,classic_ff,4508,4508,2483,31.6672
+tight c=1,100,0,dbdaa,3971,20085,1836,69.6375
+tight c=1,100,0,abl_dbdaa_radix,3971,20023,1836,65.1312
+tight c=1,100,0,abl_dbdaa_nosort,5276,26020,2483,86.6219
+tight c=1,100,0,abl_wq_arrival,1535,5065,313,19.1422
+tight c=1,100,0,abl_wq_eager,1187,4817,215,18.0125
+tight c=1,100,0,dbdaa_wq,1520,5868,309,21.1484
+tight c=1,100,1,classic_ff,4867,4867,2502,38.0891
+tight c=1,100,1,dbdaa,3615,18579,1707,64.6125
+tight c=1,100,1,abl_dbdaa_radix,3615,18511,1707,60.6141
+tight c=1,100,1,abl_dbdaa_nosort,5206,25966,2502,85.8469
+tight c=1,100,1,abl_wq_arrival,1434,4717,297,18.2484
+tight c=1,100,1,abl_wq_eager,1119,4512,202,17.3109
+tight c=1,100,1,dbdaa_wq,1409,5500,295,20.1094
+tight c=1,100,2,classic_ff,5123,5123,2578,39.0641
+tight c=1,100,2,dbdaa,3344,17368,1592,60.5594
+tight c=1,100,2,abl_dbdaa_radix,3344,17296,1592,56.2734
+tight c=1,100,2,abl_dbdaa_nosort,5312,26648,2578,88.3375
+tight c=1,100,2,abl_wq_arrival,1408,4712,303,18.0852
+tight c=1,100,2,abl_wq_eager,1045,4365,200,16.6750
+tight c=1,100,2,dbdaa_wq,1358,5392,292,19.7367
+tight c=1,1000,0,classic_ff,451789,451789,254470,3978.6000
+tight c=1,1000,0,dbdaa,376744,1891090,187192,6154.7000
+tight c=1,1000,0,abl_dbdaa_radix,376744,1887376,187192,6059.2000
+tight c=1,1000,0,abl_dbdaa_nosort,511426,2555394,254470,8172.2000
+tight c=1,1000,0,abl_wq_arrival,15091,56930,3068,345.2125
+tight c=1,1000,0,abl_wq_eager,11573,53358,2070,309.0125
+tight c=1,1000,0,dbdaa_wq,15069,64740,3064,330.5625
+tight c=1,1000,1,classic_ff,436064,436064,251176,3902.2000
+tight c=1,1000,1,dbdaa,425398,2133818,211477,6927.1000
+tight c=1,1000,1,abl_dbdaa_radix,425398,2130086,211477,6845.4000
+tight c=1,1000,1,abl_dbdaa_nosort,504853,2522185,251176,8073.7000
+tight c=1,1000,1,abl_wq_arrival,15047,56668,3065,343.1500
+tight c=1,1000,1,abl_wq_eager,11499,52978,2066,305.0125
+tight c=1,1000,1,dbdaa_wq,15024,64389,3060,328.0125
+tight c=1,1000,2,classic_ff,430706,430706,249373,3880.1000
+tight c=1,1000,2,dbdaa,362113,1819707,180179,5907.9000
+tight c=1,1000,2,abl_dbdaa_radix,362113,1815989,180179,5836.8000
+tight c=1,1000,2,abl_dbdaa_nosort,500528,2502988,249373,8008.1000
+tight c=1,1000,2,abl_wq_arrival,14631,55195,3026,335.8250
+tight c=1,1000,2,abl_wq_eager,11038,51264,2019,295.8625
+tight c=1,1000,2,dbdaa_wq,14499,62540,3002,316.0250
+tight c=1,3200,0,classic_ff,4325613,4325613,2485917,53019.1000
+tight c=1,3200,0,dbdaa,3982747,19948929,1988511,64100.2000
+tight c=1,3200,0,abl_dbdaa_radix,3982747,19930943,1988511,63724.1000
+tight c=1,3200,0,abl_dbdaa_nosort,4977763,24889415,2485917,79559.0000
+tight c=1,3200,0,abl_wq_arrival,46865,187873,9692,1187.1500
+tight c=1,3200,0,abl_wq_eager,35576,176079,6493,1034.1000
+tight c=1,3200,0,dbdaa_wq,46822,212684,9686,1091.4000
+tight c=1,3200,1,classic_ff,4455336,4455336,2582325,54789.6000
+tight c=1,3200,1,dbdaa,3986330,19963350,1989734,64125.5000
+tight c=1,3200,1,abl_dbdaa_radix,3986330,19945350,1989734,63762.9000
+tight c=1,3200,1,abl_dbdaa_nosort,5171940,25856136,2582325,82677.1000
+tight c=1,3200,1,abl_wq_arrival,47329,189250,9711,1196.2500
+tight c=1,3200,1,abl_wq_eager,36065,177194,6508,1034.5000
+tight c=1,3200,1,dbdaa_wq,47258,213864,9696,1101.6000
+tight c=1,3200,2,classic_ff,4460635,4460635,2566111,53737.2000
+tight c=1,3200,2,dbdaa,3903147,19551560,1948828,62959.5000
+tight c=1,3200,2,abl_dbdaa_radix,3903147,19533599,1948828,62605.5000
+tight c=1,3200,2,abl_dbdaa_nosort,5137835,25690635,2566111,82021.5000
+tight c=1,3200,2,abl_wq_arrival,46868,187980,9681,1189.6500
+tight c=1,3200,2,abl_wq_eager,35663,176099,6486,1047.3500
+tight c=1,3200,2,dbdaa_wq,46832,212569,9677,1102.2000
+adversarial,10,0,classic_ff,76,76,36,0.3200
+adversarial,10,0,dbdaa,199,766,55,2.6130
+adversarial,10,0,abl_dbdaa_radix,199,773,55,2.6203
+adversarial,10,0,abl_dbdaa_nosort,136,516,36,1.5938
+adversarial,10,0,abl_wq_arrival,125,402,27,1.4016
+adversarial,10,0,abl_wq_eager,96,394,19,1.5267
+adversarial,10,0,dbdaa_wq,125,472,27,1.7548
+adversarial,10,1,classic_ff,71,71,31,0.3327
+adversarial,10,1,dbdaa,199,769,55,2.6525
+adversarial,10,1,abl_dbdaa_radix,199,773,55,2.6118
+adversarial,10,1,abl_dbdaa_nosort,123,467,31,1.4606
+adversarial,10,1,abl_wq_arrival,107,343,23,1.1770
+adversarial,10,1,abl_wq_eager,96,394,19,1.5187
+adversarial,10,1,dbdaa_wq,125,472,27,1.7546
+adversarial,10,2,classic_ff,60,60,20,0.2610
+adversarial,10,2,dbdaa,199,767,55,2.6406
+adversarial,10,2,abl_dbdaa_radix,199,773,55,2.6323
+adversarial,10,2,abl_dbdaa_nosort,86,334,20,1.0104
+adversarial,10,2,abl_wq_arrival,88,285,19,0.9735
+adversarial,10,2,abl_wq_eager,96,394,19,1.5222
+adversarial,10,2,dbdaa_wq,125,472,27,1.7561
+adversarial,100,0,classic_ff,3059,3059,2659,23.9016
+adversarial,100,0,dbdaa,24274,83511,5050,240.1125
+adversarial,100,0,abl_dbdaa_radix,24274,83258,5050,235.0250
+adversarial,100,0,abl_dbdaa_nosort,12989,44321,2659,127.9125
+adversarial,100,0,abl_wq_arrival,1559,5352,296,17.8500
+adversarial,100,0,abl_wq_eager,1176,5143,199,17.0297
+adversarial,100,0,dbdaa_wq,1565,6283,297,19.8875
+adversarial,100,1,classic_ff,2873,2873,2473,22.1375
+adversarial,100,1,dbdaa,24274,83522,5050,239.8438
+adversarial,100,1,abl_dbdaa_radix,24274,83258,5050,234.6000
+adversarial,100,1,abl_dbdaa_nosort,12163,41471,2473,118.7625
+adversarial,100,1,abl_wq_arrival,1538,5235,292,17.5703
+adversarial,100,1,abl_wq_eager,1176,5143,199,16.9969
+adversarial,100,1,dbdaa_wq,1565,6283,297,19.7391
+adversarial,100,2,classic_ff,2861,2861,2461,19.8727
+adversarial,100,2,dbdaa,24274,83512,5050,239.4500
+adversarial,100,2,abl_dbdaa_radix,24274,83258,5050,234.6750
+adversarial,100,2,abl_dbdaa_nosort,11921,40721,2461,117.5625
+adversarial,100,2,abl_wq_arrival,1559,5343,296,17.8500
+adversarial,100,2,abl_wq_eager,1176,5143,199,17.0039
+adversarial,100,2,dbdaa_wq,1565,6283,297,19.7633
+adversarial,1000,0,classic_ff,251714,251714,247714,2942.9000
+adversarial,1000,0,dbdaa,2492524,8487334,500500,23929.9000
+adversarial,1000,0,abl_dbdaa_radix,2492524,8483608,500500,23834.8000
+adversarial,1000,0,abl_dbdaa_nosort,1233890,4197134,247714,11799.6000
+adversarial,1000,0,abl_wq_arrival,15959,61059,2996,302.0500
+adversarial,1000,0,abl_wq_eager,11976,63405,1999,244.5875
+adversarial,1000,0,dbdaa_wq,15965,75327,2997,270.4000
+adversarial,1000,1,classic_ff,255125,255125,251125,2963.7000
+adversarial,1000,1,dbdaa,2492524,8487353,500500,24003.1000
+adversarial,1000,1,abl_dbdaa_radix,2492524,8483608,500500,23922.3000
+adversarial,1000,1,abl_dbdaa_nosort,1254737,4266497,251125,11979.3000
+adversarial,1000,1,abl_wq_arrival,17057,64293,2993,309.6000
+adversarial,1000,1,abl_wq_eager,11976,63405,1999,244.8750
+adversarial,1000,1,dbdaa_wq,15965,75327,2997,273.9875
+adversarial,1000,2,classic_ff,252168,252168,248168,2921.4000
+adversarial,1000,2,dbdaa,2492524,8487332,500500,24032.8000
+adversarial,1000,2,abl_dbdaa_radix,2492524,8483608,500500,23957.6000
+adversarial,1000,2,abl_dbdaa_nosort,1236662,4206358,248168,11810.5000
+adversarial,1000,2,abl_wq_arrival,15953,60987,2995,300.4375
+adversarial,1000,2,abl_wq_eager,11976,63405,1999,244.5125
+adversarial,1000,2,dbdaa_wq,15965,75327,2997,270.6375
+adversarial,3200,0,classic_ff,2601217,2601217,2588417,33152.5000
+adversarial,3200,0,dbdaa,25576024,87005323,5121600,246400.3000
+adversarial,3200,0,abl_dbdaa_radix,25576024,86987308,5121600,245852.7000
+adversarial,3200,0,abl_dbdaa_nosort,12936397,43986061,2588417,124020.1000
+adversarial,3200,0,abl_wq_arrival,51837,208681,9589,1083.1500
+adversarial,3200,0,abl_wq_eager,38376,219689,6399,821.0000
+adversarial,3200,0,dbdaa_wq,51165,257999,9597,904.8500
+adversarial,3200,1,classic_ff,2537160,2537160,2524360,32410.7000
+adversarial,3200,1,dbdaa,25576024,87005251,5121600,246021.3000
+adversarial,3200,1,abl_dbdaa_radix,25576024,86987308,5121600,246598.7000
+adversarial,3200,1,abl_dbdaa_nosort,12612150,42885206,2524360,121141.3000
+adversarial,3200,1,abl_wq_arrival,51159,206672,9596,1082.5000
+adversarial,3200,1,abl_wq_eager,38376,219689,6399,820.0000
+adversarial,3200,1,dbdaa_wq,51165,257999,9597,904.5750
+adversarial,3200,2,classic_ff,2579729,2579729,2566929,33107.7000
+adversarial,3200,2,dbdaa,25576024,87005284,5121600,246184.4000
+adversarial,3200,2,abl_dbdaa_radix,25576024,86987308,5121600,245712.2000
+adversarial,3200,2,abl_dbdaa_nosort,12817335,43585899,2566929,123088.1000
+adversarial,3200,2,abl_wq_arrival,51165,206738,9597,1081.4000
+adversarial,3200,2,abl_wq_eager,38376,219689,6399,823.7000
+adversarial,3200,2,dbdaa_wq,51165,257999,9597,899.5750

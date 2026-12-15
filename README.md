@@ -23,6 +23,8 @@ build/phase1_reconcile.exe
 python -m ziglang cc -O2 -std=c11 -o build/phase2_contention.exe src/phase2_contention.c
 python -m ziglang cc -O2 -std=c11 -o build/phase3_profile.exe   src/phase3_profile.c
 python -P analysis/charts_phase23.py     # charts + tables from the CSV results
+python -m ziglang cc -O2 -std=c11 -o build/phase4_verify.exe src/phase4_verify.c   # Tier-3 verification
+python -m ziglang cc -O2 -std=c11 -o build/phase4_select.exe src/phase4_select.c   # design selection
 ```
 
 Each `src/phaseN_*.c` file is a standalone program and builds with the same command.
@@ -68,6 +70,32 @@ F1–F8.
     **81–91%** of its extra time over Classic in the original code.
   * Blind cyclic re-checks are **88–99%** in tight contention.
   * DBDAA's check grows as O(d²): 85× slower than Classic at d = 64.
+
+### Phase 4: our improvement, DBDAA-WQ (`docs/03_phase4_tier3_design.md`)
+**One change to DBDAA's queue discipline:**
+1. The SRQ (same order) is built with a linear-time radix sort instead of a comparison sort.
+2. Primary_Unsafe_Sequence becomes resource-indexed. A process's first failure is retried
+   exactly as in DBDAA; a process that fails again waits in a min-heap for the resource it
+   failed on, and is re-queued only when that resource suffices.
+3. An explicit UNSAFE verdict, with the blocked processes and their resources.
+
+Properties:
+* **Bound:** at most n(d+2) checks, against n(n+1)/2 for DBDAA.
+* **Verification:** 50,000 states (15,231 unsafe), 0 failures against Classic as ground truth.
+* **Paper's own datasets:** identical to DBDAA (sequences and 10/38/84 comparisons).
+
+Measured at n = 3,200 against DBDAA:
+
+| Regime | Speed-up |
+|---|---|
+| loose | 3.1× |
+| moderate | 3.0× |
+| high contention | 2.7× |
+| tight | **58×** |
+| adversarial | **273×** |
+
+Classic Banker's is still the fastest in the loose regime, where DBDAA-WQ is 2.9× slower than it
+(DBDAA was 9×).
 
 ## Shared core
 `src/dl_core.c` holds one freestanding implementation of every algorithm, with no `malloc` or

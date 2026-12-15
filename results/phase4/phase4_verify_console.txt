@@ -1,0 +1,10 @@
+== V1-V3: DBDAA-WQ differential verification against Classic Banker's ==
+  instances: 50000 (UNSAFE: 15231), 8 variants (order x check x wake mode), counted + timed builds
+  failures: 0
+  largest checks / bound observed: 0.993  (bound proven: checks <= n(d+2); <= n(d+1) for eager mode)
+  -> verdicts identical to Classic, all sequences valid, blocked sets exact, bound holds
+
+== V4: the paper's datasets (Tables 2-4), n=10, d=5 ==
+  Best (Table 2)     SAFE  seq <P10, P7, P9, P4, P2, P1, P5, P3, P6, P8>  valid=yes  decision_cmp=10 checks=10 wakeups=0 total_ops=160
+  Average (Table 3)  SAFE  seq <P4, P6, P5, P1, P2, P9, P8, P10, P3, P7>  valid=yes  decision_cmp=38 checks=12 wakeups=0 total_ops=236
+  Worst (Table 4)    SAFE  seq <P3, P2, P7, P4, P9, P1, P10, P5, P6, P8>  valid=yes  decision_cmp=84 checks=12 wakeups=0 total_ops=298

@@ -1,0 +1,25 @@
+workload        seed alg               decision      scan      sort    struct       aux  checks  cycles  wakeups   time_us
+moderate c=0.5     0 dbdaa                 3203     38404     33928         0         0    3200       1        0     504.7
+moderate c=0.5     0 abl_dbdaa_radix       3203     38404         0         0     16000    3200       1        0     173.9
+moderate c=0.5     0 abl_wq_eager          3203     38404         0         0     16000    3200       1        0     232.9
+moderate c=0.5     0 dbdaa_wq              3203     38404         0         0     16000    3200       1        0     179.4
+moderate c=0.5     1 dbdaa                 3209     38412     33944         0         0    3200       1        0     501.0
+moderate c=0.5     1 abl_dbdaa_radix       3209     38412         0         0     16000    3200       1        0     170.5
+moderate c=0.5     1 abl_wq_eager          3209     38412         0         0     16000    3200       1        0     228.4
+moderate c=0.5     1 dbdaa_wq              3209     38412         0         0     16000    3200       1        0     170.2
+moderate c=0.5     2 dbdaa                 3224     38432     33977         0         0    3201       2        0     502.1
+moderate c=0.5     2 abl_dbdaa_radix       3224     38432         0         0     16000    3201       2        0     169.8
+moderate c=0.5     2 abl_wq_eager          3225     38432         0         0     16000    3201       2        1     226.6
+moderate c=0.5     2 dbdaa_wq              3224     38432         0         0     16000    3201       2        0     169.8
+high c=0.75        0 dbdaa                 3215     38420     33895         0         0    3200       1        0     501.3
+high c=0.75        0 abl_dbdaa_radix       3215     38420         0         0     16000    3200       1        0     170.6
+high c=0.75        0 abl_wq_eager          3215     38420         0         0     16000    3200       1        0     225.9
+high c=0.75        0 dbdaa_wq              3215     38420         0         0     16000    3200       1        0     169.3
+high c=0.75        1 dbdaa                 9673     63976     34033         0         0    6381       3        0     603.5
+high c=0.75        1 abl_dbdaa_radix       9673     63976         0         0     16000    6381       3        0     272.5
+high c=0.75        1 abl_wq_eager         23566     64056         0     46759     16000    6382      18     3182     897.5
+high c=0.75        1 dbdaa_wq              9674     63976         0         0     16000    6381       3        1     259.0
+high c=0.75        2 dbdaa                 3247     38468     33982         0         0    3201       2        0     500.6
+high c=0.75        2 abl_dbdaa_radix       3247     38468         0         0     16000    3201       2        0     169.1
+high c=0.75        2 abl_wq_eager          3249     38468         0         0     16000    3201       2        1     226.5
+high c=0.75        2 dbdaa_wq              3247     38468         0         0     16000    3201       2        0     169.9

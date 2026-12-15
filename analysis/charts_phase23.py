@@ -37,9 +37,9 @@ for metric, ylabel, fname in [("decision_cmp", "decision comparisons (paper's me
         ax.set_title(f"contention c = {c:g}" + (" (loose)" if c == 0 else " (tight)" if c == 1 else ""))
         ax.set_xlabel("processes n")
         ax.set_xlim(8, 3200 * 5)
-        end_labels(ax)
     axs[0].set_ylabel(ylabel)
     axs[0].legend(loc="upper left", fontsize=7.5)
+    [end_labels(a) for a in fig.axes]
     save(fig, f"{R2}/charts/{fname}", "d = 5 resource types, mean of 5 random instances per point (dependency-contention generator). Log-log axes.")
 
 md.append("### Phase 2 sweep (d=5, mean of 5 instances)\n")
@@ -66,8 +66,8 @@ axs[0].annotate("n(n+1)/2", (ns[-2], ns[-2] * (ns[-2] + 1) / 2), xytext=(-40, 10
 for ax, t, yl in ((axs[0], "Per-process checks", "checks"), (axs[1], "Wall-clock time", "µs (median)")):
     ax.set_xscale("log"); ax.set_yscale("log"); ax.set_title(t); ax.set_xlabel("processes n"); ax.set_ylabel(yl)
     ax.set_xlim(8, 3200 * 5)
-    end_labels(ax)
 axs[0].legend(loc="upper left", fontsize=7.5)
+[end_labels(a) for a in fig.axes]
 save(fig, f"{R2}/charts/p2_adversarial.png", "Adversarial chain (flaw F4): Max_Need decreases along the only feasible order. DBDAA needs exactly n cycles.")
 
 # ---------------- Phase 2: unsafe (F5) ----------------
@@ -85,6 +85,7 @@ for r, key, txt in ((next(r for r in un if r["variant"] == "classic"), "classic_
     ax.annotate(txt.format(y), (caps[0], y), xytext=(2, 4), textcoords="offset points", fontsize=7.5, color=TEXT2)
 ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlabel("cycle cap imposed by the experiment"); ax.set_ylabel("decision comparisons")
 ax.set_title("Unsafe state (n=100, 5 mutually blocked processes)")
+[end_labels(a) for a in fig.axes]
 save(fig, f"{R2}/charts/p2_unsafe_f5.png")
 
 # ---------------- Phase 3: part A original sections ----------------
@@ -116,6 +117,7 @@ for ax, (wl, n) in zip(axs, [("generous", 100), ("generous", 400), ("generous", 
     ax.grid(axis="y", visible=False)
     ax.set_xlim(0, ax.get_xlim()[1] * 1.15)
 axs[0].legend(loc="upper center", bbox_to_anchor=(1.7, -0.35), ncol=5, fontsize=7.5)
+[end_labels(a) for a in fig.axes]
 save(fig, f"{R3}/charts/p3_original_sections.png")
 
 # ---------------- Phase 3: part B fair-core stages ----------------
@@ -142,6 +144,7 @@ for ax, (wl, title) in zip(axs, wls):
     ax.set_yticks(range(len(rs)), [f"n={r['n']}" for r in rs]); ax.set_xlim(0, 100); ax.set_title(title)
     ax.set_xlabel("% of DBDAA wall-clock time"); ax.grid(axis="y", visible=False)
 axs[0].legend(loc="upper center", bbox_to_anchor=(1.7, -0.3), ncol=4, fontsize=7.5)
+[end_labels(a) for a in fig.axes]
 save(fig, f"{R3}/charts/p3_core_stage_shares.png")
 
 # ---------------- Phase 3: part C d-sweep ----------------
@@ -163,8 +166,8 @@ for d in sorted(cl):
 for ax, t, yl in ((axs[0], "Comparisons per check (all)", "comparisons"), (axs[1], "Time per process", "ns")):
     ax.set_xscale("log", base=2); ax.set_yscale("log"); ax.set_title(t); ax.set_xlabel("resource types d"); ax.set_ylabel(yl)
     ax.set_xlim(1.6, 64 * 2.5)
-    end_labels(ax)
 axs[0].legend(loc="upper left", fontsize=7.5)
+[end_labels(a) for a in fig.axes]
 save(fig, f"{R3}/charts/p3_dsweep.png", "DBDAA's paired Max_Need/Min_A check rescans the unmarked resources every round: O(d^2) per check vs O(d) for Classic.")
 
 open("results/phase23_tables.md", "w", encoding="utf-8").write("\n".join(md) + "\n")

@@ -1,0 +1,14 @@
+== Phase 5.1: the paper's datasets (n=10, d=5) - three-way ==
+Best (Table 2)
+  Classic   SAFE   <P7 P9 P10 P1 P2 P3 P4 P5 P6 P8>  cmp=60   all_ops=60   checks=17  time=0.348 us
+  DBDAA     SAFE   <P10 P7 P9 P4 P2 P1 P5 P3 P6 P8>  cmp=10   all_ops=150  checks=10  time=1.112 us
+  DBDAA-WQ  SAFE   <P10 P7 P9 P4 P2 P1 P5 P3 P6 P8>  cmp=10   all_ops=160  checks=10  time=1.162 us
+Average (Table 3)
+  Classic   SAFE   <P4 P5 P6 P1 P2 P3 P8 P9 P10 P7>  cmp=58   all_ops=58   checks=18  time=0.245 us
+  DBDAA     SAFE   <P4 P6 P5 P1 P2 P9 P8 P10 P3 P7>  cmp=38   all_ops=230  checks=12  time=0.941 us
+  DBDAA-WQ  SAFE   <P4 P6 P5 P1 P2 P9 P8 P10 P3 P7>  cmp=38   all_ops=236  checks=12  time=0.906 us
+Worst (Table 4)
+  Classic   SAFE   <P3 P2 P7 P4 P9 P1 P10 P5 P6 P8>  cmp=85   all_ops=85   checks=34  time=0.341 us
+  DBDAA     SAFE   <P3 P2 P7 P4 P9 P1 P10 P5 P6 P8>  cmp=84   all_ops=292  checks=12  time=1.066 us
+  DBDAA-WQ  SAFE   <P3 P2 P7 P4 P9 P1 P10 P5 P6 P8>  cmp=84   all_ops=298  checks=12  time=1.056 us
+

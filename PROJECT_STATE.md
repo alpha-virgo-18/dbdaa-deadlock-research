@@ -55,7 +55,14 @@ flaws of Tier 1 and Tier 2, and how does each tier fix them?
     tight / adversarial). Classic is still fastest in the loose regime.
   * Code: `dl_tier3()` in `src/dl_core.c`. Algorithm ids: `A_TIER3` and ablations `A_WQ_EAGER`,
     `A_WQ_ARRIVAL`, `A_DBDAA_RADIX`, `A_DBDAA_NOSORT`, `A_TIER3_SIMPLE` (`src/algs.h`).
-* [ ] Phase 5: three-way benchmark with tables and charts.
+* [x] **Phase 5** (`docs/04_phase5_three_way_benchmark.md`). Program `src/phase5_benchmark.c` (modes paper,
+  unsafe, dsweep, sweep, repeat).
+  * DBDAA-WQ against DBDAA at n = 6,400: 2.6–3.3× (loose to high), 114.7× (tight), 527.6×
+    (adversarial). At n = 3,200: 2.8–3.1×, 57.6× and 272×.
+  * Identical to DBDAA on the paper datasets.
+  * Repeats agree within 1%.
+  * Classic is still fastest in the loose regime (WQ runs at 0.34× its speed) and at large d.
+  * Screenshots: `results/screenshots/s1..s6`, genuine PrintWindow captures.
 * [ ] Phase 6: two analysis sections.
 * [ ] Phase 7: demo. Plan: a static web app with the C core compiled to WebAssembly (zig), so the
   demo runs the exact code that was benchmarked; publish it as an artifact.

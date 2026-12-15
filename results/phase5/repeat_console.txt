@@ -1,0 +1,21 @@
+== Phase 5.5: headline speed-ups, independent run 184800187 (n=3200, mean of 3 instances) ==
+  c=0.00       Classic       54.1 us  DBDAA      497.6 us  DBDAA-WQ     160.0 us   WQ vs DBDAA   3.11x   WQ vs Classic   0.34x
+  c=0.50       Classic      212.1 us  DBDAA      502.5 us  DBDAA-WQ     168.8 us   WQ vs DBDAA   2.98x   WQ vs Classic   1.26x
+  c=0.75       Classic      420.0 us  DBDAA      500.8 us  DBDAA-WQ     170.2 us   WQ vs DBDAA   2.94x   WQ vs Classic   2.47x
+  c=1.00       Classic    56737.7 us  DBDAA    64370.4 us  DBDAA-WQ    1119.8 us   WQ vs DBDAA  57.48x   WQ vs Classic  50.67x
+  adversarial  Classic    35015.6 us  DBDAA   246024.7 us  DBDAA-WQ     916.7 us   WQ vs DBDAA 268.37x   WQ vs Classic  38.20x
+
+== Phase 5.5: headline speed-ups, independent run 184817063 (n=3200, mean of 3 instances) ==
+  c=0.00       Classic       54.1 us  DBDAA      495.0 us  DBDAA-WQ     160.1 us   WQ vs DBDAA   3.09x   WQ vs Classic   0.34x
+  c=0.50       Classic      212.1 us  DBDAA      501.0 us  DBDAA-WQ     169.0 us   WQ vs DBDAA   2.96x   WQ vs Classic   1.26x
+  c=0.75       Classic      419.4 us  DBDAA      502.5 us  DBDAA-WQ     169.2 us   WQ vs DBDAA   2.97x   WQ vs Classic   2.48x
+  c=1.00       Classic    56771.7 us  DBDAA    64441.1 us  DBDAA-WQ    1124.3 us   WQ vs DBDAA  57.32x   WQ vs Classic  50.50x
+  adversarial  Classic    35179.5 us  DBDAA   245817.7 us  DBDAA-WQ     916.3 us   WQ vs DBDAA 268.27x   WQ vs Classic  38.39x
+
+== Phase 5.5: headline speed-ups, independent run 184834035 (n=3200, mean of 3 instances) ==
+  c=0.00       Classic       53.6 us  DBDAA      496.1 us  DBDAA-WQ     159.3 us   WQ vs DBDAA   3.11x   WQ vs Classic   0.34x
+  c=0.50       Classic      212.8 us  DBDAA      501.7 us  DBDAA-WQ     169.1 us   WQ vs DBDAA   2.97x   WQ vs Classic   1.26x
+  c=0.75       Classic      420.9 us  DBDAA      499.5 us  DBDAA-WQ     169.3 us   WQ vs DBDAA   2.95x   WQ vs Classic   2.49x
+  c=1.00       Classic    56729.7 us  DBDAA    64530.4 us  DBDAA-WQ    1127.6 us   WQ vs DBDAA  57.23x   WQ vs Classic  50.31x
+  adversarial  Classic    35151.8 us  DBDAA   245977.2 us  DBDAA-WQ     912.7 us   WQ vs DBDAA 269.52x   WQ vs Classic  38.52x
+

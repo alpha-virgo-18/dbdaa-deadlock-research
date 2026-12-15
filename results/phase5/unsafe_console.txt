@@ -1,0 +1,15 @@
+== Phase 5.4: unsafe states - verdict, cost and diagnostics ==
+n=100, 5 mutually blocked processes
+  Classic   UNSAFE placed=95    blocked_reported=0    cmp=829      time=     3.45 us  diagnostics: none (only 'unsafe')
+  DBDAA     UNSAFE placed=95    blocked_reported=5    cmp=133      time=    10.26 us  diagnostics: process list (PUS)
+  DBDAA-WQ  UNSAFE placed=95    blocked_reported=5    cmp=139      time=     6.53 us  diagnostics: process + blocking resource + shortfall
+            first blocked processes reported by DBDAA-WQ: P7 waits for R1 (needs 457, 456 free); P34 waits for R1 (needs 457, 456 free); P44 waits for R1 (needs 457, 456 free)
+n=1000, 50 mutually blocked processes
+  Classic   UNSAFE placed=950   blocked_reported=0    cmp=8810     time=    55.71 us  diagnostics: none (only 'unsafe')
+  DBDAA     UNSAFE placed=950   blocked_reported=50   cmp=1171     time=   135.81 us  diagnostics: process list (PUS)
+  DBDAA-WQ  UNSAFE placed=950   blocked_reported=50   cmp=1224     time=    55.82 us  diagnostics: process + blocking resource + shortfall
+n=3200, 160 mutually blocked processes
+  Classic   UNSAFE placed=3040  blocked_reported=0    cmp=29899    time=   216.43 us  diagnostics: none (only 'unsafe')
+  DBDAA     UNSAFE placed=3040  blocked_reported=160  cmp=3689     time=   512.12 us  diagnostics: process list (PUS)
+  DBDAA-WQ  UNSAFE placed=3040  blocked_reported=160  cmp=3852     time=   178.51 us  diagnostics: process + blocking resource + shortfall
+

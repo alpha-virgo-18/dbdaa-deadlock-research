@@ -25,6 +25,9 @@ python -m ziglang cc -O2 -std=c11 -o build/phase3_profile.exe   src/phase3_profi
 python -P analysis/charts_phase23.py     # charts + tables from the CSV results
 python -m ziglang cc -O2 -std=c11 -o build/phase4_verify.exe src/phase4_verify.c   # Tier-3 verification
 python -m ziglang cc -O2 -std=c11 -o build/phase4_select.exe src/phase4_select.c   # design selection
+python -m ziglang cc -O2 -std=c11 -o build/phase5_benchmark.exe src/phase5_benchmark.c
+build/phase5_benchmark.exe all            # paper | unsafe | dsweep | sweep | repeat
+python -P analysis/charts_phase5.py
 ```
 
 Each `src/phaseN_*.c` file is a standalone program and builds with the same command.
@@ -37,6 +40,7 @@ Each `src/phaseN_*.c` file is a standalone program and builds with the same comm
 | `src/` | Code written in this study |
 | `results/phaseN/` | Raw console output, CSV files and charts for each phase |
 | `analysis/` | Python scripts that turn the CSV files into charts and tables |
+| `scripts/` | Genuine console screenshot capture (`capture_console.ps1`, PrintWindow) |
 | `docs/` | Write-ups for each phase |
 | `paper/` | The DBDAA paper (CC-BY) and its extracted text |
 | `PROJECT_STATE.md` | Phase status and handoff notes |
@@ -96,6 +100,24 @@ Measured at n = 3,200 against DBDAA:
 
 Classic Banker's is still the fastest in the loose regime, where DBDAA-WQ is 2.9× slower than it
 (DBDAA was 9×).
+
+### Phase 5: three-way benchmark (`docs/04_phase5_three_way_benchmark.md`)
+Classic vs DBDAA vs DBDAA-WQ. Six regimes, n = 10 … 6,400, d = 2 … 64, unsafe states, paper
+datasets, three independent repeats (spread < 1%), and genuine console screenshots in
+`results/screenshots/`.
+
+Speed-up of DBDAA-WQ over DBDAA:
+
+| Regime | n = 3,200 | n = 6,400 |
+|---|---|---|
+| loose to high contention | 2.8–3.1× | 2.6–3.3× |
+| tight chain | 57.6× | **114.7×** |
+| adversarial | 272× | **528×** |
+
+* Identical sequences and comparison counts on the paper's datasets.
+* DBDAA-WQ beats Classic from n ≥ 100 (tight, adversarial), n ≥ 400 (high) and n ≥ 1,600
+  (moderate).
+* Classic stays fastest in the loose regime, where DBDAA-WQ runs at 0.34× its speed.
 
 ## Shared core
 `src/dl_core.c` holds one freestanding implementation of every algorithm, with no `malloc` or

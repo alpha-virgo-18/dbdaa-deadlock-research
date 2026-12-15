@@ -63,7 +63,10 @@ flaws of Tier 1 and Tier 2, and how does each tier fix them?
   * Repeats agree within 1%.
   * Classic is still fastest in the loose regime (WQ runs at 0.34× its speed) and at large d.
   * Screenshots: `results/screenshots/s1..s6`, genuine PrintWindow captures.
-* [ ] Phase 6: two analysis sections.
+* [x] **Phase 6** (`docs/05_phase6_analysis.md`). The two sections are written with exact headings:
+  * "Flaws in existing algorithms and how we fixed them", covering Classic → DBDAA C1–C4 and
+    DBDAA → DBDAA-WQ F1–F7.
+  * "Benefits of our improved algorithm", with numbers per regime plus the limits.
 * [ ] Phase 7: demo. Plan: a static web app with the C core compiled to WebAssembly (zig), so the
   demo runs the exact code that was benchmarked; publish it as an artifact.
 * [ ] Phase 8: report, demo, final code zip.

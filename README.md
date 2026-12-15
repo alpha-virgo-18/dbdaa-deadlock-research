@@ -119,6 +119,13 @@ Speed-up of DBDAA-WQ over DBDAA:
   (moderate).
 * Classic stays fastest in the loose regime, where DBDAA-WQ runs at 0.34× its speed.
 
+### Phase 6: the two required analysis sections (`docs/05_phase6_analysis.md`)
+* **"Flaws in existing algorithms and how we fixed them"** covers Classic → DBDAA (C1–C4, cited
+  to the paper and checked against our measurements) and DBDAA → DBDAA-WQ (F1–F7, each with
+  evidence, fix and measured effect).
+* **"Benefits of our improved algorithm"** gives every gain with a number and its regime, plus
+  the regimes where DBDAA-WQ does *not* improve.
+
 ## Shared core
 `src/dl_core.c` holds one freestanding implementation of every algorithm, with no `malloc` or
 `printf`. It is compiled with operation counters (`*_cnt`) and without them (`*_fast`) from the

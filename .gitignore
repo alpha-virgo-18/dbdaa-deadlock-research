@@ -21,3 +21,4 @@ sample_report_in/
 Thumbs.db
 .vscode/
 web/dl_core.wasm
+*.zip

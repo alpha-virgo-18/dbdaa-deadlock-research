@@ -133,6 +133,17 @@ Speed-up of DBDAA-WQ over DBDAA:
   paper datasets or generated workloads, editable process tables, unsafe-state diagnostics,
   step-through playback, and interactive benchmark charts.
 
+### Phase 8: final deliverables
+| Deliverable | Where |
+|---|---|
+| Written report (follows the course's sample format) | `report/Project_Report_DBDAA-WQ.docx` and `.pdf`, 31 pages |
+| Interactive demo | https://claude.ai/artifact/Vw3yakHFtHNRg2m343FEkm, or `web/index.html` |
+| All code and results | this repository, or `OS_DeadlockProject_Huzaifa_Final.zip` (made by `scripts/package.py`, not committed) |
+
+To rebuild the report: `npm install docx`, then `node report/make_report.js`. Open the result in Word
+and update the table of contents, or let the PowerShell snippet in `PROJECT_STATE.md` do it and
+export the PDF.
+
 ## Shared core
 `src/dl_core.c` holds one freestanding implementation of every algorithm, with no `malloc` or
 `printf`. It is compiled with operation counters (`*_cnt`) and without them (`*_fast`) from the
